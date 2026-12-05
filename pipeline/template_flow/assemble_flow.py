@@ -141,6 +141,47 @@ def _build_shot(shot: dict, work_dir: Path, tmp_dir: Path, idx: int, font_name: 
     return out_seg
 
 
+def _normalize_final_loudness(src_mp4: Path, dst_mp4: Path) -> None:
+    """兩段式 loudnorm 將串接後的成片精準校準至 -16 LUFS（僅重編碼音軌、視訊 stream copy）。"""
+    probe_res = subprocess.run(
+        [
+            "ffmpeg", "-y", "-i", str(src_mp4),
+            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json",
+            "-f", "null", os.devnull,
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    m = re.search(r"\{\s*\"input_i\"\s*:.*?\}", probe_res.stderr, re.S)
+    if not m:
+        shutil.copy2(src_mp4, dst_mp4)
+        return
+    stats = json.loads(m.group(0))
+    try:
+        in_i = float(stats["input_i"])
+    except (KeyError, ValueError, TypeError):
+        shutil.copy2(src_mp4, dst_mp4)
+        return
+    if not math.isfinite(in_i) or in_i <= -69.0:
+        shutil.copy2(src_mp4, dst_mp4)
+        return
+
+    af = (
+        f"loudnorm=I=-16:TP=-1.5:LRA=11:"
+        f"measured_I={stats['input_i']}:"
+        f"measured_TP={stats['input_tp']}:"
+        f"measured_LRA={stats['input_lra']}:"
+        f"measured_thresh={stats['input_thresh']}:"
+        f"offset={stats['target_offset']}:linear=true"
+    )
+    _run([
+        "ffmpeg", "-y", "-i", str(src_mp4),
+        "-c:v", "copy", "-af", af,
+        "-c:a", "aac", "-ar", "48000", "-b:a", "192k", str(dst_mp4),
+    ])
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Google Flow 純雲端版成片組裝（純 ffmpeg）")
     parser.add_argument("shots_json", type=Path, help="shots.json 分鏡檔路徑")
@@ -175,11 +216,13 @@ def main() -> int:
         concat_txt = tmp / "concat.txt"
         concat_txt.write_text("\n".join(f"file '{s.name}'" for s in segs), encoding="utf-8")
 
+        raw_concat = tmp / "raw_concat.mp4"
         out_1080 = out_dir / f"{title}_1080p.mp4"
         out_phone = out_dir / f"{title}_phone.mp4"
         out_grid = out_dir / "review_1fps.jpg"
 
-        _run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(out_1080)])
+        _run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(raw_concat)])
+        _normalize_final_loudness(raw_concat, out_1080)
         _run([
             "ffmpeg", "-y", "-i", str(out_1080),
             "-vf", "scale=1280:720", "-c:v", "libx264", "-crf", "23", "-preset", "medium",
