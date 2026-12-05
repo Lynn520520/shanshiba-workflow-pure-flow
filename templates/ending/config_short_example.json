@@ -1,0 +1,31 @@
+{
+ "title": "你的片名或頻道名",
+ "header": "本片使用的 AI 工具",
+ "card_dur": 2.4,
+ "title_dur": 4.0,
+ "out": "ending_short.mp4",
+ "cards": [
+  {
+   "image": "frames/close1.png",
+   "tools": [
+    [
+     "Google Flow",
+     "圖片・影片・原生聲音"
+    ],
+    [
+     "ffmpeg",
+     "剪接與字幕"
+    ]
+   ]
+  },
+  {
+   "image": "frames/close2.png",
+   "tools": [
+    [
+     "本片影像、對白與聲音皆由 Google Flow AI 生成",
+     ""
+    ]
+   ]
+  }
+ ]
+}

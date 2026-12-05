@@ -1,0 +1,44 @@
+{
+ "title": "你的片名或頻道名",
+ "header": "本片使用的 AI 工具",
+ "card_dur": 3.3,
+ "title_dur": 7.5,
+ "out": "ending.mp4",
+ "cards": [
+  {
+   "image": "frames/close1.png",
+   "tools": [
+    [
+     "Google Flow",
+     "角色與首幀圖片"
+    ],
+    [
+     "Google Flow (Omni 1.2 Flash)",
+     "影片與原生聲音生成"
+    ]
+   ]
+  },
+  {
+   "image": "frames/close2.png",
+   "tools": [
+    [
+     "ffmpeg",
+     "剪接、字幕與響度正規化"
+    ],
+    [
+     "Chrome DevTools MCP",
+     "瀏覽器自動化協作"
+    ]
+   ]
+  },
+  {
+   "image": "frames/close3.png",
+   "tools": [
+    [
+     "本片影像、對白與聲音皆由 Google Flow AI 生成",
+     ""
+    ]
+   ]
+  }
+ ]
+}

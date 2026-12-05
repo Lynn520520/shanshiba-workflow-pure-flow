@@ -1,0 +1,35 @@
+{
+  "project": "flow_pure_demo_3shots",
+  "aspect_ratio": "16:9",
+  "image_backend": "flow",
+  "video_backend": "flow",
+  "audio_backend": "flow_native",
+  "model": "Omni 1.2 Flash",
+  "outputs": 1,
+  "shots": [
+    {
+      "shot_id": "S01",
+      "first_frame": "first/S01.png",
+      "first_frame_prompt": "Create 1 image (16:9): Medium shot of a friendly Taiwanese high school teacher in a warm sunlit classroom standing in front of a green chalkboard, natural expression, clean composition, no text on chalkboard, realistic cinematic lighting.",
+      "audio_mode": "flow_native",
+      "dialogue": "同學們，這題其實很簡單！",
+      "prompt": "Create 1 video (16:9, Omni 1.2 Flash, 4 seconds) using the attached image as the starting frame: Medium shot, static tripod camera, warm classroom light. The teacher smiles warmly, gestures gently with one hand and speaks in natural Taiwanese Mandarin: 「同學們，這題其實很簡單！」 then closes mouth gently. Only the teacher in frame, chalkboard behind, no new people, no text, no cuts."
+    },
+    {
+      "shot_id": "S02",
+      "first_frame": "first/S02.png",
+      "first_frame_prompt": "Create 1 image (16:9): Close-up of a teacher's hand holding white chalk hovering just before drawing on a clean green chalkboard, warm daylight, shallow depth of field, no text yet.",
+      "audio_mode": "flow_native",
+      "dialogue": "把複雜步驟拆成三塊就懂了。",
+      "prompt": "Create 1 video (16:9, Omni 1.2 Flash, 4 seconds) using the attached image as the starting frame: Close-up on hands holding chalk drawing three clean geometric boxes on a green chalkboard, steady camera, no face shown. An off-screen Taiwanese Mandarin narrator speaks clearly and calmly: 「把複雜步驟拆成三塊就懂了。」 Subtle chalk tapping sound, no extra text, no cuts."
+    },
+    {
+      "shot_id": "S03",
+      "first_frame": "first/S03.png",
+      "first_frame_prompt": "Create 1 image (16:9): Medium close-up of the same friendly Taiwanese teacher smiling encouragingly in front of the green chalkboard, warm classroom lighting, consistent outfit and appearance, no text.",
+      "audio_mode": "flow_native",
+      "dialogue": "現在輪到你們試試看！",
+      "prompt": "Create 1 video (16:9, Omni 1.2 Flash, 4 seconds) using the attached image as the starting frame: Medium close-up, slow subtle 5% push-in. The teacher nods encouragingly and speaks cheerfully in Taiwanese Mandarin: 「現在輪到你們試試看！」 then holds a warm smile. Steady natural lighting, chalkboard behind, no new people, no cuts."
+    }
+  ]
+}

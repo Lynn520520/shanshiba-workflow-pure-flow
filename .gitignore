@@ -1,0 +1,25 @@
+# 媒體與大檔
+*.mp4
+*.mov
+*.wav
+*.mp3
+!sfx/**/*.mp3
+*.flac
+*.safetensors
+*.gguf
+*.ckpt
+# 金鑰與設定備份
+.env
+*.key
+*key*.txt
+*.bak
+*.json.bak
+# 快取
+__pycache__/
+*.pyc
+
+# 執行產物
+setup/smoke_out/
+pipeline/demo_local/out/
+pipeline/*/out/
+setup/smoke_out_colab/
