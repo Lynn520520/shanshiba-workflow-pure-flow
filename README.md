@@ -1,6 +1,6 @@
 # 山獅霸的多重宇宙：純雲端 Google Flow 製片工作流（圖片・影片・聲音全由 Flow 生成）
 
-YouTube 頻道「山獅霸的多重宇宙」的**純雲端 Google Flow** 製片方案：每支片 1–3 分鐘、16:9 或 9:16、24fps。劇本由 AI agent（Antigravity / Claude Code / Codex）協作，**所有圖片（角色定妝、首幀、封面）、影片與聲音（角色對白、旁白、環境音效）全部由 Google Flow（`flow.google.com`）透過官方 `chrome-devtools` MCP 雲端生成**；本版**已全面暫停本機 ComfyUI 與本機配音／換聲工具**，**不需要任何獨立顯示卡、不需下載模型權重**。
+YouTube 頻道「山獅霸的多重宇宙」的**純雲端 Google Flow** 製片方案：每支片 1–3 分鐘、16:9 或 9:16、24fps。劇本由 AI agent（Antigravity / Claude Code / Codex）協作，**預設所有圖片（角色定妝、首幀、封面）、影片與聲音（開口講話請預設走 `Omni 1.2 Flash` 素材模式＋`@語音`）全部由 Google Flow（`flow.google.com`）透過官方 `chrome-devtools` MCP 雲端生成**；一般教師電腦**免裝 PyTorch、免下載 3 GB 權重、免開 ComfyUI**（另附選做的 `tools/hardware_check.py` 供具獨顯使用者評估是否啟用選配的免 ComfyUI `Ming-3.0-TTS`）。
 
 > 原專案的本人照片、本人克隆聲音、API 金鑰、第三方素材、角色定妝照都沒有放進來。
 
@@ -60,7 +60,11 @@ agent/
   skills/codex-review/      外部審核副手技能
 pipeline/
   template_flow/            ⭐ Flow 版 4 鏡範例分鏡（shots_example.json）與純 ffmpeg 組裝腳本（assemble_flow.py）
-tools/                      純 CPU / ffmpeg / 品質審查工具（preflight、framecheck、stutter、blurcheck 等）
+tools/
+  hardware_check.py         ⭐ 一鍵偵測 GPU/VRAM/環境，給出「純雲端 Flow vs 選配 Ming-3.0-TTS」建議
+  ming_tts_cli.py           ⭐ 免 ComfyUI 獨立版 Ming-3.0-TTS-0.5b CLI（選配；預設不啟用）
+  ming_standalone/          免 ComfyUI 純 PyTorch Ming-3.0-TTS 推論套件
+  （另有 preflight、framecheck、stutter、blurcheck 等純 CPU / ffmpeg 審查工具）
 sfx/                        58 個 Freesound CC0 音效
 templates/                  片尾範本與素材
 configs/profile.cmd         純 Google Flow 版環境變數（LOCAL_COMFYUI=paused）
@@ -71,7 +75,7 @@ configs/profile.cmd         純 Google Flow 版環境變數（LOCAL_COMFYUI=paus
 1. **只用官方 `chrome-devtools-mcp --autoConnect`**：實測第三方 `google-flow-mcp`（v0.2.3）寫死舊網域與英文 UI 標籤，在繁體中文 `flow.google.com` 會卡死逾時；官方 `chrome-devtools` 數秒即可繼承專用 Chrome 登入態。
 2. **上傳檔案一定要先中轉系統暫存目錄**：`chrome-devtools-mcp` 預設僅允許上傳 `os.tmpdir()`（`$env:TEMP`）或已設定 workspace roots 內的檔案，直接傳專案路徑會被擋 `Access denied`；一律先跑 `python flow/flow_stage.py stage <圖片>`（若首幀剛在同一個 Flow 專案生成，直接從媒體庫點選即可）。
 3. **4 秒鏡台詞建議 ≤ 12 字＋雙分鏡策略**：建議手動將 `Omni 1.2 Flash` 片長設為 **4 秒**，單鏡台詞建議 **≤ 12 字**（送件前跑 `flow_stage.py check-lines` 檢查字數）。**人物要開口講話或固定畫外旁白，請預設使用 `Omni 1.2 Flash`「影片 → 素材」模式**（才能同時掛 `@角色`／背景＋`@語音` 固定聲音）；**要精準控制首尾構圖或轉場請用「影片 → 影格」模式**；兩者兼具則拆鏡拍攝。
-4. **預設免 3D 顯卡與不用本機 TTS／換聲**：角色定妝與首尾幀在 Flow 用 `Nano Banana Pro`（0 點、鎖 `x 1`）採暖色大光圈電影預設免費先審後拍；聲音統一交由 Flow 角色語音於 `Omni 1.2 Flash` 素材模式固定輸出，不啟動本機 ComfyUI、`Ming-3.0-TTS` 或 `cosy_vc`，最後由 `assemble_flow.py` 以純 `ffmpeg` 統一橫式 `1080p`、字幕與 −16 LUFS 響度。
+4. **預設免 3D 顯卡；另附硬體偵測＋選配免 ComfyUI `Ming-3.0-TTS`**：角色定妝與首尾幀在 Flow 用 `Nano Banana Pro`（0 點、鎖 `x 1`）採暖色大光圈電影預設免費先審後拍；聲音預設交由 Flow 角色語音於 `Omni 1.2 Flash` 素材模式固定輸出（不啟動 ComfyUI）。若你的電腦有獨立 NVIDIA GPU，可先執行 `python tools/hardware_check.py` 自動偵測硬體與顯存，自行決定是否啟用純 PyTorch 免 ComfyUI 的 `tools/ming_tts_cli.py`。最後由 `assemble_flow.py` 以純 `ffmpeg` 統一橫式 `1080p`、字幕與 −16 LUFS 響度。
 
 ## 5. 授權
 

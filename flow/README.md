@@ -1,6 +1,6 @@
 # flow/：純雲端 Google Flow 製片指南（圖片・影片・聲音全由 Flow 生成）
 
-本資料夾用於「**100% 使用 Google Flow（`https://flow.google.com/`）生成圖片、影片與固定聲音**」的純雲端製片路線。考量多數教師與創作者電腦沒有獨立 3D 顯卡或硬體較舊，**預設不使用 `Ming-3.0-TTS` 與 `cosy_vc` 換聲**（保持 `paused`），並保留 Flow 原生的聲音固定做法與雙分鏡生片策略。
+本資料夾用於「**100% 使用 Google Flow（`https://flow.google.com/`）生成圖片、影片與固定聲音**」的純雲端製片路線。預設採用 Google Flow **`Omni 1.2 Flash`「素材」模式＋`@語音`** 固定角色聲音與旁白；**一般教師免裝 PyTorch、免下載任何模型權重、免開 ComfyUI**。若想確認本機電腦是否足夠跑選配的獨立版 `Ming-3.0-TTS`，可選做執行 `python tools/hardware_check.py`。
 
 ---
 
@@ -23,7 +23,7 @@
 | 影片模型與比例 | **`Omni 1.2 Flash`**（預設）或 **`Veo 3.1 - Lite`**（`影格`模式）；`16:9`（橫式）或 `9:16`（直式，注意目前 `assemble_flow.py` 固定輸出橫式 1080p）；數量強制鎖定 **`x 1`** |
 | 手動片長與台詞建議 | 使用 `Omni 1.2 Flash` 建議於長度滑桿手動設為 **4 秒**，單鏡台詞建議 **≤ 12 字**（`check-lines` 只檢查字數） |
 | 下載選項與人工聽審 | **`Omni 1.2 Flash`（Plus / Pro / Ultra 方案）可選 `1080p 已提升畫質`**（免費方案最高 720p；`4K` 須 Ultra）；**`Veo 3.1 - Lite` 為原生 `720p` 下載**；皆須逐鏡串行下載。`flow_stage.py collect` 會驗證視訊並回報 `audio_streams` 音軌數（零音軌一樣會歸檔），有聲鏡仍須人工確認音軌數與聽審音訊 |
-| 本機 ComfyUI／Ming-3.0-TTS／cosy_vc | **預設不使用／已暫停**（免 3D 顯卡與舊電腦相容；改以 Flow 角色語音＋素材模式 `@Voice` 固定聲音） |
+| 本機 ComfyUI／Ming-3.0-TTS／cosy_vc | **預設不使用／ComfyUI 已暫停** | 一般教師電腦免 3D 顯卡直接走 Flow `@Voice`；若想評估這台電腦能否跑選配的免 ComfyUI 獨立版 `Ming-3.0-TTS-0.5b`（建議 `≥ 4–6 GB` NVIDIA VRAM），可執行 `python tools/hardware_check.py` 自動偵測並由使用者決定是否啟用 `tools/ming_tts_cli.py` |
 | Windows 字幕合成注意 | `ffmpeg 9.0.1` `drawtext` 若傳入含中文或非 ASCII 的絕對路徑容易存取違規（`0xC0000005`），`assemble_flow.py` 已自動將字型複製到暫存目錄並切換 `cwd` 以純 ASCII 相對檔名呼叫（目前統一輸出橫式 `1920x1080`） |
 
 ---

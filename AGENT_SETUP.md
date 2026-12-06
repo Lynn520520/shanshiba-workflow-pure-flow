@@ -1,7 +1,7 @@
 # AGENT_SETUP：給 AI agent 與使用者的安裝手冊（純 Google Flow 版）
 
-> 本版本為 **100% 雲端 Google Flow 版**：所有圖片（定妝／首幀／封面）、影片與原生聲音（對白／旁白／音效）皆由雲端 `https://flow.google.com/` 透過官方 `chrome-devtools-mcp@1.15.0` 生成。
-> **已全面暫停本機 ComfyUI、Ming-3.0-TTS、BreezyVoice / cosy_vc 等本機 AI 模型**：不需要獨立顯卡（GPU）、不需要 PyTorch/CUDA，也不需要下載任何模型權重。
+> 本版本預設為 **100% 雲端 Google Flow 版**：所有圖片（定妝／首幀／封面）、影片與聲音（開口對白與旁白預設走 `Omni 1.2 Flash`「素材」模式＋`@語音`）皆由雲端 `https://flow.google.com/` 透過官方 `chrome-devtools-mcp@1.15.0` 生成。
+> **一般教師免裝 PyTorch、免下載 3 GB 模型權重、亦不啟動 ComfyUI**；下方僅另附選做的 `tools/hardware_check.py` 硬體檢查，供想評估是否啟用選配免 ComfyUI `Ming-3.0-TTS` 的使用者參考。
 
 ---
 
@@ -57,5 +57,6 @@
 2. **檢查 Chrome DevTools MCP 連線**：
    - 請 Agent 呼叫 `chrome-devtools` 的 `list_pages`（及 `new_page` 開啟 `https://flow.google.com/`）。
    - 第一次連入時 Chrome 上方可能會跳出允許提示，請使用者點「允許」，之後即可繼承登入態進入 Flow 工作區（**未獲明確授權前絕不點擊核准扣點**）。
-3. **確認本機 ComfyUI 處於暫停狀態**：
-   - 執行 `python flow/flow_stage.py dub` 應回傳 `[paused]` 提示，確保不會誤觸任何本機 ComfyUI 或換聲工具。
+3. **確認硬體路線建議與本機 ComfyUI 暫停狀態**：
+   - 執行 `python tools/hardware_check.py` 查看本機硬體建議（無 NVIDIA GPU 或顯存 `< 4 GB` 會建議維持純雲端 Google Flow；若具備 `≥ 4–6 GB VRAM` 且想使用本機離線配音，報告會列出選配 `tools/ming_tts_cli.py` 指令與所需套件）。
+   - 執行 `python flow/flow_stage.py dub` 應回傳 `[paused]` 提示，確保預設流程不會誤觸任何本機 ComfyUI 服務。
