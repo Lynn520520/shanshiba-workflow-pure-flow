@@ -61,9 +61,11 @@ agent/
 pipeline/
   template_flow/            ⭐ Flow 版 4 鏡範例分鏡（shots_example.json）與純 ffmpeg 組裝腳本（assemble_flow.py）
 tools/
-  hardware_check.py         ⭐ 一鍵偵測 GPU/VRAM/環境，給出「純雲端 Flow vs 選配 Ming-3.0-TTS」建議
+  check_hardware.cmd        ⭐ Windows 雙擊一鍵啟動硬體與路線檢查
+  hardware_check.py         ⭐ 偵測 GPU/VRAM/環境，給出「純雲端 Flow vs 選配 Ming-3.0-TTS / cosy_vc」建議
   ming_tts_cli.py           ⭐ 免 ComfyUI 獨立版 Ming-3.0-TTS-0.5b CLI（選配；預設不啟用）
   ming_standalone/          免 ComfyUI 純 PyTorch Ming-3.0-TTS 推論套件
+  cosy_vc_cli.py            ⭐ 免 ComfyUI 獨立版 BreezyVoice / cosy_vc 換聲 CLI（選配；預設不啟用）
   （另有 preflight、framecheck、stutter、blurcheck 等純 CPU / ffmpeg 審查工具）
 sfx/                        58 個 Freesound CC0 音效
 templates/                  片尾範本與素材

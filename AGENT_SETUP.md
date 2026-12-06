@@ -58,5 +58,5 @@
    - 請 Agent 呼叫 `chrome-devtools` 的 `list_pages`（及 `new_page` 開啟 `https://flow.google.com/`）。
    - 第一次連入時 Chrome 上方可能會跳出允許提示，請使用者點「允許」，之後即可繼承登入態進入 Flow 工作區（**未獲明確授權前絕不點擊核准扣點**）。
 3. **確認硬體路線建議與本機 ComfyUI 暫停狀態**：
-   - 執行 `python tools/hardware_check.py` 查看本機硬體建議（無 NVIDIA GPU 或顯存 `< 4 GB` 會建議維持純雲端 Google Flow；若具備 `≥ 4–6 GB VRAM` 且想使用本機離線配音，報告會列出選配 `tools/ming_tts_cli.py` 指令與所需套件）。
+   - 雙擊 `tools/check_hardware.cmd` 或執行 `python tools/hardware_check.py` 查看本機硬體建議（無 NVIDIA GPU 或顯存 `< 4 GB` 會建議維持純雲端 Google Flow；若具備獨立顯卡且想使用本機離線配音／換聲，報告會列出選配 `tools/ming_tts_cli.py` 與 `tools/cosy_vc_cli.py` 的說明）。
    - 執行 `python flow/flow_stage.py dub` 應回傳 `[paused]` 提示，確保預設流程不會誤觸任何本機 ComfyUI 服務。

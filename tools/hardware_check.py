@@ -31,6 +31,8 @@ MING_MIN_VRAM_BF16_BYTES = 4 * GIB
 MING_COMFORTABLE_VRAM_BF16_BYTES = 6 * GIB
 MING_MIN_VRAM_FP32_BYTES = 6 * GIB
 MING_COMFORTABLE_VRAM_FP32_BYTES = 8 * GIB
+COSY_VC_MIN_VRAM_BYTES = 2 * GIB
+COSY_VC_COMFORTABLE_VRAM_BYTES = 4 * GIB
 MING_MIN_RAM_GB = 8.0
 
 REQUIRED_PYTHON_PACKAGES = (
@@ -43,6 +45,27 @@ REQUIRED_PYTHON_PACKAGES = (
     "soundfile",
 )
 OPTIONAL_PYTHON_PACKAGES = ("opencc", "huggingface_hub")
+COSY_VC_PYTHON_PACKAGES = (
+    "torch",
+    "torchaudio",
+    "hyperpyyaml",
+    "omegaconf",
+    "hydra",
+    "lightning",
+    "onnxruntime",
+    "librosa",
+    "conformer",
+    "diffusers",
+    "soundfile",
+    "whisper",
+    "inflect",
+    "pyarrow",
+)
+# Minimal valid ONNX ModelProto (ir_version=7, opset=13, single float[1] Identity node) used to test CUDAExecutionProvider loading.
+_TINY_IDENTITY_ONNX = (
+    b'\x08\x07:7\n\x10\n\x01x\x12\x01y"\x08Identity\x12\x01gZ\x0f\n\x01x\x12\n\n\x08\x08\x01\x12\x04\n\x02\x08\x01'
+    b'b\x0f\n\x01y\x12\n\n\x08\x08\x01\x12\x04\n\x02\x08\x01B\x02\x10\r'
+)
 
 
 def _configure_stdio() -> None:
@@ -347,6 +370,117 @@ def probe_local_ming_files(
     }
 
 
+def default_breezyvoice_code_roots(repo_root: Path) -> List[Path]:
+    roots: List[Path] = []
+    env_dir = os.environ.get("BREEZYVOICE_DIR", "").strip()
+    if env_dir:
+        base = Path(env_dir).expanduser()
+        roots.extend([base, base / "code"])
+    roots.extend(
+        [
+            repo_root / "BreezyVoice" / "code",
+            Path.home() / "BreezyVoice" / "code",
+            Path.home() / ".cache" / "breezyvoice" / "code",
+        ]
+    )
+    local_app = os.environ.get("LOCALAPPDATA", "").strip()
+    if local_app:
+        roots.append(Path(local_app) / "breezyvoice" / "code")
+    return _dedupe_paths(roots)
+
+
+def default_breezyvoice_model_roots(repo_root: Path, code_dir: Optional[Path] = None) -> List[Path]:
+    roots: List[Path] = []
+    env_model = os.environ.get("BREEZYVOICE_MODEL_DIR", "").strip()
+    if env_model:
+        roots.append(Path(env_model).expanduser())
+    env_dir = os.environ.get("BREEZYVOICE_DIR", "").strip()
+    if env_dir:
+        roots.append(Path(env_dir).expanduser() / "model")
+    if code_dir is not None:
+        roots.extend([code_dir.parent / "model", code_dir / "model"])
+    roots.extend(
+        [
+            repo_root / "BreezyVoice" / "model",
+            Path.home() / "BreezyVoice" / "model",
+            Path.home() / ".cache" / "breezyvoice" / "model",
+        ]
+    )
+    local_app = os.environ.get("LOCALAPPDATA", "").strip()
+    if local_app:
+        roots.append(Path(local_app) / "breezyvoice" / "model")
+    return _dedupe_paths(roots)
+
+
+def _is_non_lfs_file(path: Path, min_bytes: int) -> bool:
+    if not path.is_file():
+        return False
+    try:
+        if path.stat().st_size < min_bytes:
+            return False
+        with path.open("rb") as f:
+            head = f.read(64)
+        return not head.startswith(b"version https://git-lfs.github.com/spec/v1")
+    except OSError:
+        return False
+
+
+def probe_local_breezyvoice_files(
+    repo_root: Path,
+    breezy_dir: Optional[str] = None,
+    vc_model_dir: Optional[str] = None,
+) -> Dict[str, Optional[str]]:
+    tools_dir = str(Path(__file__).resolve().parent)
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    from ming_standalone.manifest import is_valid_campplus_file
+
+    found_code: Optional[Path] = None
+    code_candidates: List[Path] = []
+    if breezy_dir:
+        bd = Path(breezy_dir).expanduser().resolve()
+        code_candidates.extend([bd, bd / "code"])
+    code_candidates.extend(default_breezyvoice_code_roots(repo_root))
+    for cand in code_candidates:
+        if not cand.is_dir():
+            continue
+        req = (
+            cand / "cosyvoice" / "cli" / "frontend.py",
+            cand / "cosyvoice" / "cli" / "model.py",
+            cand / "cosyvoice" / "utils" / "file_utils.py",
+            cand / "third_party" / "Matcha-TTS" / "matcha" / "__init__.py",
+        )
+        if all(p.is_file() for p in req):
+            found_code = cand.resolve()
+            break
+
+    found_model: Optional[Path] = None
+    model_candidates = [Path(vc_model_dir).expanduser().resolve()] if vc_model_dir else []
+    model_candidates.extend(default_breezyvoice_model_roots(repo_root, found_code))
+    req_binaries = (
+        ("speech_tokenizer_v1.onnx", 1024 * 1024),
+        ("flow.pt", 1024 * 1024),
+        ("hift.pt", 1024 * 1024),
+        ("llm.pt", 1024 * 1024),
+        ("spk2info.pt", 1024),
+    )
+    for cand in model_candidates:
+        if not cand.is_dir():
+            continue
+        if (
+            _is_non_lfs_file(cand / "cosyvoice.yaml", 200)
+            and all(_is_non_lfs_file(cand / name, min_sz) for name, min_sz in req_binaries)
+            and is_valid_campplus_file(cand / "campplus.onnx")
+        ):
+            found_model = cand.resolve()
+            break
+
+    return {
+        "code_dir": str(found_code) if found_code else None,
+        "vc_model_dir": str(found_model) if found_model else None,
+    }
+
+
 def parse_cuda_index(target_device: str) -> Optional[int]:
     dev = target_device.strip().lower()
     if dev in ("auto", "cuda"):
@@ -388,6 +522,8 @@ def collect_report(
     ignore_gpu: bool = False,
     target_device: str = "auto",
     precision: str = "auto",
+    breezy_dir: Optional[str] = None,
+    vc_model_dir: Optional[str] = None,
 ) -> Dict[str, Any]:
     ram_gb = detect_ram_gb()
     cuda_ok, torch_ver, torch_cuda_gpus = probe_torch_cuda(ignore_gpu=ignore_gpu)
@@ -437,6 +573,68 @@ def collect_report(
         "node": shutil.which("node") is not None,
     }
     local_files = probe_local_ming_files(repo_root, model_dir=model_dir, assets_dir=assets_dir)
+    vc_files = probe_local_breezyvoice_files(repo_root, breezy_dir=breezy_dir, vc_model_dir=vc_model_dir)
+    vc_packages = {
+        pkg: (importlib.util.find_spec(pkg) is not None)
+        for pkg in COSY_VC_PYTHON_PACKAGES
+    }
+    vc_missing_pkgs = [p for p in COSY_VC_PYTHON_PACKAGES if not vc_packages[p]]
+    vc_missing_files = [k for k in ("code_dir", "vc_model_dir") if not vc_files[k]]
+    ort_cuda = False
+    if (
+        vc_packages["onnxruntime"]
+        and not ignore_gpu
+        and not _cuda_env_disabled()
+        and target_device.strip().lower() != "cpu"
+        and selected_idx is not None
+        and selected_idx >= 0
+    ):
+        try:
+            import numpy as np  # type: ignore
+            import onnxruntime as ort  # type: ignore
+
+            if "CUDAExecutionProvider" in ort.get_available_providers():
+                opts = ort.SessionOptions()
+                opts.log_severity_level = 3
+                opts.add_session_config_entry("session.disable_cpu_ep_fallback", "1")
+                sess = ort.InferenceSession(
+                    _TINY_IDENTITY_ONNX,
+                    sess_options=opts,
+                    providers=[("CUDAExecutionProvider", {"device_id": selected_idx})],
+                )
+                sess.disable_fallback()
+                out = sess.run(["y"], {"x": np.array([1.0], dtype=np.float32)})
+                ort_cuda = ("CUDAExecutionProvider" in sess.get_providers()) and len(out) == 1
+        except Exception:
+            ort_cuda = False
+
+    if target_device.strip().lower() == "cpu":
+        vc_recommendation = "pure_flow_recommended"
+        vc_headline = "已指定 CPU 模式：可選極慢速 CPU 換聲，但仍建議改用純雲端 Flow @語音"
+    elif selected_gpu is None:
+        vc_recommendation = "pure_flow_recommended"
+        vc_headline = "不建議於此環境啟用本機 cosy_vc（無可用 NVIDIA CUDA GPU）"
+    elif selected_vram_bytes >= COSY_VC_COMFORTABLE_VRAM_BYTES:
+        vc_recommendation = "optional_vc_supported"
+        vc_headline = "顯卡規格充足：可選配免 ComfyUI 獨立版 cosy_vc（BreezyVoice 換聲）"
+    elif selected_vram_bytes >= COSY_VC_MIN_VRAM_BYTES:
+        vc_recommendation = "optional_vc_tight"
+        vc_headline = "顯卡勉強達標（2–4 GiB）：可試跑短句 cosy_vc，預設仍建議純雲端 Flow"
+    else:
+        vc_recommendation = "pure_flow_recommended"
+        vc_headline = "選定 GPU 顯存低於 2 GiB，不建議啟用本機 cosy_vc"
+
+    cosy_vc_report = {
+        "recommendation": vc_recommendation,
+        "headline": vc_headline,
+        "packages": vc_packages,
+        "missing_required_packages": vc_missing_pkgs,
+        "ort_cuda": ort_cuda,
+        "local_files": vc_files,
+        "missing_files": vc_missing_files,
+        "min_vram_gb": round(COSY_VC_MIN_VRAM_BYTES / GIB, 2),
+        "comfortable_vram_gb": round(COSY_VC_COMFORTABLE_VRAM_BYTES / GIB, 2),
+    }
 
     missing_pkgs = [p for p in REQUIRED_PYTHON_PACKAGES if not packages[p]]
     missing_models = [k for k in ("weights_file", "config_file", "tokenizer_dir", "campplus_file") if not local_files[k]]
@@ -526,6 +724,7 @@ def collect_report(
         "recommendation": recommendation,
         "headline": headline,
         "reasons": reasons,
+        "cosy_vc": cosy_vc_report,
         "thresholds": {
             "ming_0_5b_weights_gb": 2.96,
             "min_vram_bytes": min_vram_bytes,
@@ -590,8 +789,21 @@ def render_report_text(report: Dict[str, Any]) -> str:
                 "--style \"溫暖沈穩的男聲說書人，吐字清晰\" --text \"大家好，今天測試本機語音\" --out test_ming.wav"
             )
     else:
-        lines.append("  2. 本機 Ming-3.0-TTS（不建議於此環境啟用）")
+        lines.append("  2. 選配路線 A — 本機 Ming-3.0-TTS（不建議於此環境啟用）")
         lines.append("     - 因缺少足夠 CUDA 顯存或 PyTorch CUDA，建議直接採用方案 1（Google Flow 雲端固定語音）。")
+    vc = report.get("cosy_vc") or {}
+    if vc.get("recommendation") in ("optional_vc_supported", "optional_vc_tight"):
+        lines.append("  3. 選配路線 B（保留原片嘴型動作、只換音色）：免 ComfyUI 獨立版 cosy_vc（BreezyVoice 換聲）")
+        if vc.get("missing_required_packages") or vc.get("missing_files") or not report["torch_cuda"] or not vc.get("ort_cuda"):
+            lines.append("     - 須依 docs/hardware.md 另建 BreezyVoice Python 3.10 環境（含 onnxruntime-gpu）並指定 --breezy-dir 與 --vc-model-dir。")
+        else:
+            lines.append(
+                "     - 目前 Python 環境與 BreezyVoice 模型皆已就緒：python tools/cosy_vc_cli.py "
+                "--src 原片人聲.wav --ref 目標角色音.wav --out 換聲後.wav"
+            )
+    else:
+        lines.append("  3. 選配路線 B — 本機 cosy_vc 換聲（不建議於此環境啟用）")
+        lines.append(f"     - {vc.get('headline', '建議維持純雲端 Google Flow @語音。')}")
     lines.append("=" * 68)
     return "\n".join(lines)
 
@@ -602,6 +814,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--json", action="store_true", help="以 JSON 格式輸出詳細偵測結果")
     parser.add_argument("--model-dir", default=None, help="額外指定的 Ming-3.0-tts-0.5b 模型資料夾")
     parser.add_argument("--assets-dir", default=None, help="額外指定的 Ming 0.5b config/tokenizer/campplus 資料夾")
+    parser.add_argument("--breezy-dir", default=None, help="額外指定的 BreezyVoice 程式碼資料夾（cosy_vc 選配用）")
+    parser.add_argument("--vc-model-dir", default=None, help="額外指定的 BreezyVoice 模型資料夾（cosy_vc 選配用）")
     parser.add_argument("--device", default="auto", help="預定檢驗的運算裝置（auto / cuda:0 / cpu）")
     parser.add_argument("--precision", default="auto", choices=("auto", "bf16", "fp32"), help="預定檢驗的推論精度")
     parser.add_argument("--ignore-gpu", action="store_true", help="模擬無 GPU 的一般文書電腦狀態（測試建議文案用）")
@@ -615,6 +829,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         ignore_gpu=args.ignore_gpu,
         target_device=args.device,
         precision=args.precision,
+        breezy_dir=args.breezy_dir,
+        vc_model_dir=args.vc_model_dir,
     )
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
