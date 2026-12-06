@@ -9,9 +9,10 @@ YouTube 頻道「山獅霸的多重宇宙」的**純雲端 Google Flow** 製片�
 | 項目 | 內容 |
 |---|---|
 | 帳號需求 | 已訂閱 **Google AI Pro**（每月 1,000+ Flow 點數）或 **Google AI Ultra** 的 Google 帳號 |
-| 本機硬體 | **一般文書筆電即可**（Windows / macOS / Linux；不需獨立顯卡、不裝 ComfyUI、不跑本機 AI 模型） |
+| 本機硬體 | **一般文書筆電即可**（Windows / macOS / Linux；不需獨立 3D 顯卡、不裝 ComfyUI、預設不用本機 `Ming-3.0-TTS` 或 `cosy_vc`） |
 | 瀏覽器控制 | 官方 **Chrome DevTools MCP**（`chrome-devtools-mcp --autoConnect`），直接沿用專用 Chrome 設定檔的已登入狀態，不需安裝非官方擴充套件 |
-| 模型建議 | 影片與原生聲音主力使用 **`Omni 1.2 Flash`** 或 **`Veo 3.1 - Lite`**；圖片使用 Flow 圖像模式（兩者皆務必鎖定 **`x 1`** 省點數） |
+| 圖片與風格建議 | Flow **`角色`** ＋ **`圖片`** 模式（**0 點**；推薦 `Nano Banana Pro` 暖色大光圈電影感 `85mm f/1.2`，數量鎖定 **`x 1`**） |
+| 影片與固定聲音策略 | **`Omni 1.2 Flash`** / **`Veo 3.1 - Lite`**（鎖 **`x 1`**）：**開口講話／固定旁白用 `Omni 1.2 Flash`「素材」模式**（`@角色`＋`@語音` 固定聲音）；**精準控畫面／首尾轉場用「影格」模式** |
 
 詳細操作：[flow/README.md](flow/README.md)、[docs/hardware.md](docs/hardware.md)、[AGENT_SETUP.md](AGENT_SETUP.md)
 
@@ -25,7 +26,7 @@ python setup/install_chrome_devtools_mcp.py
 #    chrome://inspect/#remote-debugging  → 勾選 Allow remote debugging for this browser instance
 #    並登入 https://flow.google.com/
 
-# 3. 設定環境變數（cmd.exe 可直接執行 configs\profile.cmd）、檢查分鏡台詞字數（建議 ≤ 12 字/鏡）
+# 3. 設定環境變數（cmd.exe 可直接執行 configs\profile.cmd）、檢查分鏡台詞字數（4 秒短鏡建議 ≤ 12 字/鏡）
 $env:VIDEO_BACKEND = "flow"; $env:IMAGE_BACKEND = "flow"; $env:AUDIO_BACKEND = "flow"; $env:LOCAL_COMFYUI = "paused"
 python flow/flow_stage.py check-lines pipeline/template_flow/shots_example.json
 ```
@@ -35,9 +36,9 @@ python flow/flow_stage.py check-lines pipeline/template_flow/shots_example.json
 ## 2. 流程一覽
 
 ```
-選題 → 劇本 ─✅─→ Flow 生圖（角色定妝／首幀，鎖定 x 1）─✅─→ Flow 生片＋原生聲音（對白／旁白／音效，鎖定 x 1）
-     → 下載（1080p 已提升畫質）→ flow_stage.py collect 驗證歸檔
-     → ffmpeg 純剪接組裝（1080p / 手機版 / -16 LUFS / 字幕）→ 審查與片尾 ─✅─→ Flow 封面＋YouTube 上架包
+選題 → 劇本 ─✅─→ Flow 生圖（角色定妝／首尾幀，0 點鎖定 x 1）─✅─→ Flow 生片（講話走素材+@語音 / 控畫面走影格，鎖定 x 1）
+     → 下載（Omni Plus/Pro/Ultra 升 1080p、免費最高 720p；Veo Lite 原生 720p）→ flow_stage.py collect 驗視訊與音軌數＋人工聽審
+     → ffmpeg 純剪接組裝（橫式 1080p / 手機版 / -16 LUFS / 字幕）→ 審查與片尾 ─✅─→ Flow 封面＋YouTube 上架包
                                                                        ✅ = 人工驗收關卡
 ```
 
@@ -58,7 +59,7 @@ agent/
   skills/upload-pack/       封面與 YouTube 上架包技能（封面改用 Flow 生圖）
   skills/codex-review/      外部審核副手技能
 pipeline/
-  template_flow/            ⭐ Flow 版 3 鏡範例分鏡（shots_example.json）與純 ffmpeg 組裝腳本（assemble_flow.py）
+  template_flow/            ⭐ Flow 版 4 鏡範例分鏡（shots_example.json）與純 ffmpeg 組裝腳本（assemble_flow.py）
 tools/                      純 CPU / ffmpeg / 品質審查工具（preflight、framecheck、stutter、blurcheck 等）
 sfx/                        58 個 Freesound CC0 音效
 templates/                  片尾範本與素材
@@ -69,8 +70,8 @@ configs/profile.cmd         純 Google Flow 版環境變數（LOCAL_COMFYUI=paus
 
 1. **只用官方 `chrome-devtools-mcp --autoConnect`**：實測第三方 `google-flow-mcp`（v0.2.3）寫死舊網域與英文 UI 標籤，在繁體中文 `flow.google.com` 會卡死逾時；官方 `chrome-devtools` 數秒即可繼承專用 Chrome 登入態。
 2. **上傳檔案一定要先中轉系統暫存目錄**：`chrome-devtools-mcp` 預設僅允許上傳 `os.tmpdir()`（`$env:TEMP`）或已設定 workspace roots 內的檔案，直接傳專案路徑會被擋 `Access denied`；一律先跑 `python flow/flow_stage.py stage <圖片>`（若首幀剛在同一個 Flow 專案生成，直接從媒體庫點選即可）。
-3. **4 秒鏡台詞上限 10–12 字**：`Omni 1.2 Flash` 未額外延長時預設輸出 **4 秒**，長句會在第 4 秒被切斷；送件前用 `flow_stage.py check-lines` 把關。
-4. **圖片、影片與聲音全在 Flow 完成（暫停本機 ComfyUI）**：露嘴對白與鏡頭外旁白都寫入 Flow 提示詞由雲端原生生成，不啟動任何本機 ComfyUI 或本機配音模型；若單鏡口音、唸字或畫面不滿意，直接調整提示詞重抽該鏡，最後由 `assemble_flow.py` 以純 `ffmpeg` 統一畫質、字幕與 −16 LUFS 響度。
+3. **4 秒鏡台詞建議 ≤ 12 字＋雙分鏡策略**：建議手動將 `Omni 1.2 Flash` 片長設為 **4 秒**，單鏡台詞建議 **≤ 12 字**（送件前跑 `flow_stage.py check-lines` 檢查字數）。**人物要開口講話或固定畫外旁白，請預設使用 `Omni 1.2 Flash`「影片 → 素材」模式**（才能同時掛 `@角色`／背景＋`@語音` 固定聲音）；**要精準控制首尾構圖或轉場請用「影片 → 影格」模式**；兩者兼具則拆鏡拍攝。
+4. **預設免 3D 顯卡與不用本機 TTS／換聲**：角色定妝與首尾幀在 Flow 用 `Nano Banana Pro`（0 點、鎖 `x 1`）採暖色大光圈電影預設免費先審後拍；聲音統一交由 Flow 角色語音於 `Omni 1.2 Flash` 素材模式固定輸出，不啟動本機 ComfyUI、`Ming-3.0-TTS` 或 `cosy_vc`，最後由 `assemble_flow.py` 以純 `ffmpeg` 統一橫式 `1080p`、字幕與 −16 LUFS 響度。
 
 ## 5. 授權
 

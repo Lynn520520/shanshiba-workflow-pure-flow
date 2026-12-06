@@ -6,10 +6,10 @@
 
 | 元件 | 執行位置 | 硬體／帳號需求 | 說明與注意事項 |
 |---|---|---|---|
-| 圖片生成（角色定妝／場景母版／首幀／封面） | 雲端 **Google Flow**（圖像模式） | Google AI Pro / Ultra | **務必鎖定 `x 1`**（Flow 圖像預設常為 `x 2`），避免多扣點數；同一專案媒體庫圖片可直接重複選取為後續首幀 |
-| 影片與原生聲音（對白／旁白／音效） | 雲端 **Google Flow**（`Omni 1.2 Flash` / `Veo 3.1 - Lite`） | Google AI Pro（每月 1,000+ 點）或 Ultra | 強制鎖定 **`x 1`**；`Omni 1.2 Flash` 預設 4 秒，台詞建議 **≤ 12 字**；下載建議選 **`1080p 已提升畫質`**（逐鏡串行下載） |
-| 剪接、字幕與響度正規化 | 本機 **`ffmpeg`**（`assemble_flow.py`） | 一般 CPU（免 GPU／免顯卡） | 統一輸出 `1920x1080 @ 24fps`、−16 LUFS、燒錄字幕、手機版 `720p` 與 `review_1fps.jpg`；已避開 Windows `drawtext` 中文路徑崩潰問題 |
-| 本機 ComfyUI／Ming-3.0-TTS／cosy_vc | **已暫停** | 不需要 | 本工作流不啟動 ComfyUI、不下載任何模型權重 |
+| 圖片生成（角色定妝／首尾幀／封面） | 雲端 **Google Flow**（`角色`／`圖片` 模式） | Google AI Pro / Ultra | **目前不耗用 Flow 點數（0 點）**；`Nano Banana Pro`（Pro 方案 100 次/日）或 `2.1 + 2 Lite`（1,000 張/日）；務必鎖定 **`x 1`**；若開「生成前需確認＝一律」，送件時仍須按單次核准 |
+| 影片與固定聲音（對白／旁白／音效） | 雲端 **Google Flow**（`Omni 1.2 Flash` / `Veo 3.1 - Lite`） | Google AI Pro（每月 1,000+ 點）或 Ultra | 強制鎖定 **`x 1`**；**開口講話／固定旁白走 `Omni 1.2 Flash`「素材」模式**掛 `@角色`／場景＋`@Voice`；**精準控畫面／首尾轉場走「影格」模式**；4 秒短鏡建議手動設為 4 秒、台詞建議 **≤ 12 字**；下載：`Omni` 升 `1080p` 限 Plus／Pro／Ultra（免費最高 720p），`Veo 3.1 - Lite` 下載原生 `720p` |
+| 剪接、字幕與響度正規化 | 本機 **`ffmpeg`**（`assemble_flow.py`） | 一般 CPU（免 GPU／免顯卡） | 目前腳本固定輸出橫式 `1920x1080 @ 24fps`、−16 LUFS、燒錄字幕、手機版 `720p` 與 `review_1fps.jpg`（`9:16` 直式僅適用 Flow 生成階段）；已避開 Windows `drawtext` 中文路徑崩潰問題 |
+| 本機 ComfyUI／Ming-3.0-TTS／cosy_vc | **預設不使用／已全面暫停** | 不需要（顧及一般教師無 3D 顯卡或電腦較舊） | 本純雲端版完全不啟動 ComfyUI、不呼叫本機配音或換聲工具，統一改採 Flow 內建角色語音＋素材模式 `@Voice` |
 
 ## 2. 點數防呆原則
 
