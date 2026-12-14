@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Google Flow 議題遊戲前導影片實作互動教學｜《碧海島》示範版</title>
+  <title>Google Flow 議題遊戲前導影片實作互動教學｜碧海島-2D設計</title>
   <style>
     :root {
       --bg: #f8f3e8;
@@ -437,10 +437,12 @@
       <li><a href="#intro">課前 4 條省點數守則 <span class="nav-tag">必讀</span></a></li>
       <li><a href="#step1">步驟 1｜劇本與風格設定 <span class="nav-tag">規劃</span></a></li>
       <li><a href="#sb-builder">工具 ①｜Gemini 分鏡表產生器 <span class="nav-tag">企劃</span></a></li>
-      <li><a href="#step2">步驟 2｜建立角色與語音 <span class="nav-tag">0 點</span></a></li>
-      <li><a href="#step3">步驟 3｜圖片生首幀審圖 <span class="nav-tag">0 點</span></a></li>
+      <li><a href="#step2">步驟 2｜建立角色與固定音色 <span class="nav-tag">角色</span></a></li>
+      <li><a href="#step3">步驟 3｜依分鏡準備首幀 <span class="nav-tag">圖片</span></a></li>
       <li><a href="#step4">步驟 4｜影片雙策略與秒數 <span class="nav-tag">扣點</span></a></li>
       <li><a href="#builder">工具 ②｜Flow 影片 Prompt 產生器 <span class="nav-tag">產詞</span></a></li>
+      <li><a href="#flow-agent">工具 ③｜Flow Agent 代理人 <span class="nav-tag">協作</span></a></li>
+      <li><a href="#scenebuilder">工具 ④｜Flow 場景組接器 <span class="nav-tag">組接</span></a></li>
       <li><a href="#step5">步驟 5｜下載與品質檢查 <span class="nav-tag">驗收</span></a></li>
       <li><a href="#step6">步驟 6｜剪輯、字卡與配樂 <span class="nav-tag">組裝</span></a></li>
       <li><a href="#storyboard">《碧海島》17 鏡全表 <span class="nav-tag">範例</span></a></li>
@@ -518,7 +520,7 @@
         </div>
         <div class="mini-box" style="border-color:var(--ochre); background:var(--ochre-soft);">
           <h4 style="color:#9a5b0c;">2. Google Flow（AI 視聽製片廠）</h4>
-          <p><strong>核心製片工具！</strong>用 <code>Nano Banana 3</code> 建角色與首幀，用 <code>Omni 1.2 Flash</code> 綁定台灣腔語音、產出 4～10 秒影片。</p>
+          <p><strong>核心製片工具！</strong>在角色、圖片與影片工作區準備素材；影片可用角色與語音參照，也可用首尾影格控制畫面。每次生成前以當下介面顯示的模型、片長與點數為準。</p>
         </div>
         <div class="mini-box" style="border-color:var(--forest); background:var(--forest-soft);">
           <h4 style="color:var(--forest);">3. Google Vids（<code>vids.new</code> 雲端剪輯）</h4>
@@ -526,37 +528,37 @@
         </div>
       </div>
 
-      <p style="margin:12px 0 8px;"><strong>2026 年 12 月最新版 Google Flow 核心模型與規格：</strong></p>
+      <p style="margin:12px 0 8px;"><strong>在 Flow 裡選擇工作模式：</strong>模型名稱、可用長度、解析度與點數會因帳號和介面更新而不同，請以設定面板當下顯示內容為準。</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>用途</th>
-              <th>最新推薦模型</th>
-              <th>2026 年 12 月最新特色與版本說明</th>
+              <th>工作方式</th>
+              <th>操作重點</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>角色定妝／首幀生圖</strong></td>
-              <td><strong>Nano Banana 3</strong><br /><span style="font-size:12px; color:var(--muted);">（2026/12/08 剛發布）</span></td>
-              <td>支援<strong>物件級精準修改</strong>（局部換色／移動物件）、<strong>RGBA 透明背景與分層 SVG</strong>（可再編修文字）、最高支援 14 張參考圖維持角色連戲。（若部分帳號介面仍顯示 <code>Nano Banana Pro</code> 亦通用）</td>
+              <td><strong>角色與圖片</strong></td>
+              <td>先建立角色外觀，再到角色詳細資料設定名稱與語音；圖片模式產生分鏡首圖，檢查通過後再引用。範例帳號建立角色時顯示 Nano Banana 3，請依自己的選單操作。</td>
             </tr>
             <tr>
               <td><strong>說話與旁白影片</strong></td>
-              <td><strong>Omni 1.2 Flash</strong><br /><span style="font-size:12px; color:var(--muted);">（素材 Ingredients 模式）</span></td>
-              <td>目前<strong>唯一支援在素材模式掛載 <code>@語音</code></strong> 的主力影片模型！片長滑桿可調 <strong>4 / 8 / 10 秒</strong>（最高 <strong>15 秒</strong>），支援 <code>16:9</code> 橫式與 <code>9:16</code> 直式。</td>
+              <td><strong>Video → Ingredients（素材）</strong></td>
+              <td>把角色和單一說話者的 Voice 加入素材，再於提示詞指定角色與音色。此工作流適合角色說話和旁白；範例帳號顯示 Omni 1.2 Flash。</td>
             </tr>
             <tr>
               <td><strong>無對白空景／轉場</strong></td>
-              <td><strong>Veo 3.1 - Lite</strong><br /><span style="font-size:12px; color:var(--muted);">（影格 Frames 模式）</span></td>
-              <td>支援 <strong>4 / 6 / 8 秒</strong>（素材模式固定 8 秒，無 <code>@語音</code>），適合首尾幀精準運鏡。<br /><span style="font-size:12px; color:var(--muted);">註：舊版 Veo 3.1 Fast / Quality 與 Omni 1.1 已於 2026/12/05 退場。</span></td>
+              <td><strong>Video → Frames（影格）</strong></td>
+              <td>指定 Start 首幀，可選擇加入 End 尾幀，控制轉場方向與構圖；用於無對白空景或需要首尾畫面銜接的鏡頭。選好後仍要檢查目前選取的模型與生成費用。</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p style="margin:10px 0 0; font-size:13.5px; color:var(--muted);">
-        <strong>點數與浮水印說明：</strong>Flow 採點數制（免費用戶每日有基本免費額度；高畫質 1080p/4K 輸出與大量點數需 Google AI Plus / Pro / Ultra 方案），所有生成影片皆內建 <strong>SynthID</strong> 數位浮水印以標示 AI 生成來源。
+        <strong>點數提醒：</strong>提交前確認畫面上的生成數量（建議教學先選 <code>x1</code>）與點數估算。不同模式、模型、畫質和帳號方案可能有不同費用；圖片與影片都依介面即時顯示為準。
       </p>
     </section>
 
@@ -564,25 +566,25 @@
     <section class="card hero" id="intro">
       <div class="pill-row">
         <span class="pill green">官方網站：flow.google.com</span>
-        <span class="pill blue">示範作品：《60元之後》誰來買單？（碧海島）</span>
+        <span class="pill blue">Flow 示範專案：碧海島-2D設計</span>
         <span class="pill amber">純網頁操作，免寫程式</span>
       </div>
       <h2>照著做，用 Google Flow 完成你的議題遊戲前導片！</h2>
       <p style="margin:0 0 16px; color:var(--muted);">
-        本教學以《碧海島》（紙雕微縮劇場版，全長 1 分 10 秒）為示範，帶你從 <strong>Gemini 企劃分鏡</strong>出發，再進入 <strong>Google Flow</strong> 建立角色與台灣口音語音、生成首幀與 4～10 秒分鏡影片，最後用免費剪輯軟體加上片頭標題、角色字卡與統一配樂。
+        本教學以《碧海島》（2D 設計版）為示範，帶你從 <strong>Gemini 企劃分鏡</strong>出發，再進入 <strong>Google Flow</strong> 建立角色與語音、生成首幀和分鏡影片，最後用 Google Vids 或其他剪輯工具加上片頭標題、角色字卡與配樂。
       </p>
       <div class="grid-2">
         <div class="mini-box">
           <h4>1. 永遠檢查生成數量 = x1</h4>
-          <p>Flow 切換模式時常預設 <code>x2</code>，按生成前務必確認設定為 <strong>x1</strong>，才不會一次扣兩倍點數。</p>
+          <p>生成前查看數量選項與右側點數估算；本教學示範先選 <strong>x1</strong>，實際預設值依畫面為準。</p>
         </div>
         <div class="mini-box">
-          <h4>2. 先審圖（0 點），再開拍</h4>
-          <p>圖片模式目前 0 點數！先確認人物手腳、臉部與場景沒有亂碼，滿意再拿首幀進影片模式。</p>
+          <h4>2. 先審圖，再開拍</h4>
+          <p>先生成並檢查角色定妝與分鏡圖片，再把核准的圖片帶入影片；提交前先看 Flow 顯示的點數估算。</p>
         </div>
         <div class="mini-box">
           <h4>3. 依秒數控制對白長度</h4>
-          <p><strong>4 秒鏡（推薦）台詞 ≤ 12 字</strong>；若需要講較長一句可選 <strong>8 秒（≤ 26 字）</strong>或 <strong>10 秒（≤ 34 字）</strong>，避免尾音被切斷。</p>
+          <p>台詞長度要配合片長，短句較容易完整呈現。範例分鏡建議每秒約 3 個中文字作為初估，實際請播放檢查，必要時加長或拆鏡。</p>
         </div>
         <div class="mini-box">
           <h4>4. 關掉 AI 內建背景音樂</h4>
@@ -597,7 +599,7 @@
         <h2><span class="step-num">1</span> 規劃 4 幕劇本並鎖定視覺風格</h2>
         <button class="done-btn" data-step="step1">標記此步驟完成</button>
       </div>
-      <p>登入 <a href="https://flow.google.com/" target="_blank" rel="noopener">https://flow.google.com/</a> 建立新專案（例：<code>碧海島_Papercraft</code>）。建議讓影片具備<strong>「四大遊戲支柱」</strong>，並使用下方 <strong>工具 ①</strong> 請 Gemini 先用「電影預告口語風格」幫你產出完整分鏡表（免裝 Skill 也能直接用！）：</p>
+      <p>開啟 <a href="https://flow.google.com/" target="_blank" rel="noopener">Google Flow</a>，進入實際示範專案 <code>碧海島-2D設計</code>。下方以島上生態清潔費爭議作例，建議讓影片具備<strong>「四大遊戲支柱」</strong>，並使用 <strong>工具 ①</strong> 請 Gemini 先用「電影預告口語風格」產出完整分鏡表：</p>
       <div class="grid-2" style="margin-top:12px;">
         <div class="mini-box">
           <h4>第一、二幕：故事背景與政策衝突（鏡 01–06）</h4>
@@ -631,24 +633,25 @@
         <label class="field">
           單鏡預設片長
           <select id="sbSec">
-            <option value="4秒（每句台詞不超過12個中文字）">4 秒（每句 ≤ 12 字，節奏明快省點數）</option>
-            <option value="8秒（每句台詞不超過26個中文字）">8 秒（每句 ≤ 26 字，適合較完整論述）</option>
-            <option value="10秒（每句台詞不超過34個中文字）">10 秒（每句 ≤ 34 字，大景深長鏡頭）</option>
+            <option value="約 4 秒（依 Flow 可選片長調整）">約 4 秒（短句，生成前確認片長選單）</option>
+            <option value="約 8 秒（依 Flow 可選片長調整）">約 8 秒（中短句，生成前確認片長選單）</option>
+            <option value="約 10 秒（依 Flow 可選片長調整）">約 10 秒（較長段落，生成前確認片長選單）</option>
           </select>
         </label>
         <div class="field full-span">
           <span style="font-size:13.5px; font-weight:700; display:block; margin-bottom:6px;">預設視覺風格（可自由輸入，或點下方標籤多選）</span>
-          <input type="text" id="sbStyleText" style="width:100%;" value="厚卡紙微縮紙雕（Tactile cardboard papercraft miniature diorama）、暖琥珀棚拍光、微距淺景深" />
+          <input type="text" id="sbStyleText" style="width:100%;" value="2D flat illustration, clean editorial shapes, consistent character design, warm coastal colors" />
           <div class="chips-wrap" id="sbStyleChips">
-            <button type="button" class="style-chip active" data-key="papercraft" data-en="Tactile cardboard papercraft stop-motion miniature diorama" data-zh="厚卡紙微縮紙雕">厚卡紙微縮紙雕（示範同款）</button>
+            <button type="button" class="style-chip" data-key="papercraft" data-en="Tactile cardboard papercraft stop-motion miniature diorama" data-zh="厚卡紙微縮紙雕">厚卡紙微縮紙雕</button>
             <button type="button" class="style-chip" data-key="ghibli" data-en="Ghibli-inspired warm hand-painted anime aesthetic" data-zh="吉卜力感暖色手繪">吉卜力感暖色手繪</button>
             <button type="button" class="style-chip" data-key="clay" data-en="handcrafted claymation stop-motion animation" data-zh="定格黏土動畫">定格黏土動畫</button>
             <button type="button" class="style-chip" data-key="lego" data-en="miniature LEGO brick diorama photography" data-zh="樂高積木微縮">樂高積木微縮</button>
             <button type="button" class="style-chip" data-key="watercolor" data-en="soft watercolor picture-book illustration style" data-zh="水彩繪本插畫風">水彩繪本插畫風</button>
             <button type="button" class="style-chip" data-key="flat2d" data-en="clean 2D flat vector editorial illustration" data-zh="2D 扁平向量插畫">2D 扁平向量插畫</button>
             <button type="button" class="style-chip" data-key="pixar" data-en="Pixar-style warm 3D stylized rendering" data-zh="皮克斯感 3D 動畫">皮克斯感 3D 動畫</button>
-            <button type="button" class="style-chip active" data-key="amber" data-en="warm amber studio lighting" data-zh="暖琥珀棚拍光">暖琥珀光影</button>
-            <button type="button" class="style-chip active" data-key="dof" data-en="shallow depth of field" data-zh="微距淺景深">微距淺景深</button>
+            <button type="button" class="style-chip" data-key="amber" data-en="warm amber studio lighting" data-zh="暖琥珀棚拍光">暖琥珀光影</button>
+            <button type="button" class="style-chip" data-key="dof" data-en="shallow depth of field" data-zh="微距淺景深">微距淺景深</button>
+            <button type="button" class="style-chip active" data-key="coastal2d" data-en="2D flat illustration, clean editorial shapes, consistent character design, warm coastal colors" data-zh="2D 扁平插畫、俐落編輯式造型、角色造型一致、溫暖海岸配色">碧海島 2D（示範同款）</button>
           </div>
         </div>
         <label class="field full-span">
@@ -674,39 +677,28 @@
     <!-- Step 2 -->
     <section class="card" id="step2">
       <div class="section-head">
-        <h2><span class="step-num">2</span> 建立角色並綁定「台灣腔固定語音」（0 點）</h2>
+        <h2><span class="step-num">2</span> 建立角色，再指定固定音色</h2>
         <button class="done-btn" data-step="step2">標記此步驟完成</button>
       </div>
-      <p>點選左側 <strong><code>Characters（角色）</code> → <code>New Character</code></strong>，模型選最新預設的 <strong><code>🍌 Nano Banana 3</code></strong>（選單內另有 <code>Nano Banana 2.1</code> 與 <code>Nano Banana 2 Lite</code>）。設定好角色外觀後，按 <strong><code>選取語音</code></strong> 並把台灣腔調寫進「自訂風格」，試聽滿意再按「新增至角色」。</p>
-      <div class="grid-2">
-        <div>
-          <div class="shot-frame" data-zoom="images/real_01_character_model.png">
-            <img src="images/real_01_character_model.png" alt="Google Flow 2026年12月最新版 New character 與 Nano Banana 3 實際介面" />
-          </div>
-          <div class="shot-caption">實際介面截圖（2026/12 最新版）｜點擊可放大｜<code>New character</code> 與 <code>Nano Banana 3</code> 模型選單</div>
-        </div>
-        <div>
-          <div class="shot-frame" data-zoom="images/ui_01_character_voice.png">
-            <img src="images/ui_01_character_voice.png" alt="Google Flow 建立角色與綁定語音操作圖解" />
-          </div>
-          <div class="shot-caption">重點標註圖解｜點擊可放大｜在「自訂風格」寫上台灣台北國語腔調並試聽</div>
-        </div>
+      <p>新版角色建立分成「外觀」與「音色」兩段。進入專案後按頂端 <strong><code>＋ Add media</code> → <code>Create character</code></strong>（或左側 <code>Characters</code> → <code>New Character</code>），選一張範例卡或自己輸入角色提示，再按 <code>＋</code> 從專案加入參考圖，選模型後產生角色圖。生成後替角色命名，開啟角色資料選 <strong><code>Select a voice</code></strong>；可用預設音色，或建立自訂聲音，再按 <code>Add to Character</code>、<code>Done</code>。角色建立畫面本身不一定顯示語音欄位，請在角色生成後的角色資料中綁定。</p>
+      <p class="mini-box"><strong>《碧海島》例：</strong>角色「阿嬤」綁定「阿嬤語音」，「小嶼」綁定「小嶼語音」；旁白另用「旁白語音」。同一角色後續各鏡都引用同一角色與同一音色，避免外觀和聲線漂移。自訂語音可在提示框按 <code>＋ → Voices → Create New Voice</code>，選基礎音色並寫聲音風格；目前 Flow 只能在「影片 → Ingredients」模式使用語音參考。</p>
+      <div class="shot-frame" data-zoom="images/real_01_character_model.png">
+        <img src="images/real_01_character_model.png" alt="Google Flow 新版 New character 建立角色畫面與模型選單" />
       </div>
-      <div class="prompt-box" id="p-voice-style">台灣台北國語腔調，咬字自然親切，不帶捲舌兒化音，語氣誠懇微帶擔憂。</div>
-      <button class="copy-btn" data-copy="p-voice-style">複製台灣腔語音風格設定</button>
+      <div class="shot-caption">實際介面截圖｜角色建立頁先寫外觀提示、選模型、加入參考圖；先產生角色，之後再到角色資料指定固定音色</div>
+      <div class="prompt-box" id="p-voice-style">Taiwanese Mandarin, natural Taiwan accent, gentle elderly woman, slightly weary but warm, clear articulation, calm pacing.</div>
+      <button class="copy-btn" data-copy="p-voice-style">複製阿嬤固定音色風格</button>
     </section>
 
     <!-- Step 3 -->
     <section class="card" id="step3">
       <div class="section-head">
-        <h2><span class="step-num">3</span> 用「圖片模式」生成各鏡首幀並審圖（0 點）</h2>
+        <h2><span class="step-num">3</span> 依分鏡逐鏡準備首幀與尾幀</h2>
         <button class="done-btn" data-step="step3">標記此步驟完成</button>
       </div>
-      <p>切到 <strong><code>Image（圖片）</code></strong> 模式、比例選 <strong><code>16:9（Widescreen）</code> 或 <code>9:16（Portrait）</code></strong>（另有 <code>1:1</code>、<code>4:3</code>、<code>3:4</code>、<code>21:9</code>）、模型選 <strong><code>🍌 Nano Banana 3</code></strong>，並將數量鎖定為 <strong><code>x 1</code></strong>。點左下角 <code>+</code> 選入對應角色，先免費生圖檢查構圖、手指、表情與無亂碼字。</p>
-      <div class="shot-frame" data-zoom="images/ui_02_image_mode.png">
-        <img src="images/ui_02_image_mode.png" alt="Google Flow 圖片模式生首幀介面圖解" />
-      </div>
-      <div class="shot-caption">點擊圖片可放大檢視｜Flow 圖片模式常預設 x2，記得先調回 x1</div>
+      <p>把分鏡表每一列當作一個鏡頭工作單，先確認鏡號、畫面、說話者、台詞與秒數。選底部模式 <strong><code>Image</code></strong>，在提示框用 <code>＋</code> 加入角色或參考圖，描述景別、構圖、位置、光線與動作起始姿勢，再設定比例與生成數量 <code>x1</code>。逐鏡檢查角色外觀、構圖和畫面文字；有首尾轉場需求時，再另做尾幀圖。建議用鏡號命名／整理，例如 <code>09_start</code>、<code>09_end</code>，方便回填到影片的 <code>Start</code>、<code>End</code>。</p>
+      <p class="mini-box">圖片生成與影片生成是不同配額；目前官方說明指出圖片生成不使用 Flow 月度點數，但仍可能有每日生成上限。以你帳號當下畫面為準，先完成每鏡審圖再進入影片生成。</p>
+      <div class="mini-box"><strong>逐鏡工作順序：</strong>在分鏡表選一列 → 做並檢查該鏡首幀 → 若要首尾轉場再做尾幀 → 選影片模式生成同一鏡 → 看歷程、聽音訊並驗收 → 整理好才進下一鏡。不要在一個 prompt 裡要求 Flow 同時完成十幾個鏡頭。</div>
     </section>
 
     <!-- Step 4 -->
@@ -715,13 +707,13 @@
         <h2><span class="step-num">4</span> 影片生成雙策略、秒數規格與比例選擇</h2>
         <button class="done-btn" data-step="step4">標記此步驟完成</button>
       </div>
-      <p><strong>Google Flow 支援的影片秒數與比例規格</strong>（生成前請於右上 <code>Settings</code> 確認）：</p>
+      <p>在提示框底部點設定膠囊（目前會顯示像 <code>Video · 720p · 7s · x1</code>），開啟生成設定。依序核對影片類型、比例、模型、畫質、片長與張數；片長滑桿和模型選項會因帳號／版本而不同。提交前以畫面上的預估點數為準。</p>
       <div class="table-wrap" style="margin-bottom:16px;">
         <table>
           <thead>
             <tr>
               <th>模式／模型</th>
-              <th>支援秒數選項</th>
+              <th>模型能力（依帳號可用選項）</th>
               <th>畫面比例</th>
               <th>適用情境</th>
             </tr>
@@ -729,15 +721,15 @@
           <tbody>
             <tr>
               <td><strong>Omni 1.2 Flash（素材 / 影格）</strong></td>
-              <td>滑桿可調（常見 <strong>4 秒、8 秒、10 秒</strong>，最高可至 15 秒）</td>
+              <td>依設定面板片長滑桿與目前方案而定；先看預估點數，不以本教學範例秒數推算</td>
               <td><code>16:9</code> 橫式 / <code>9:16</code> 直式</td>
-              <td><strong>唯一支援「素材模式掛載 <code>@語音</code>」</strong>，適合開口講話或旁白。</td>
+              <td>人物對白、旁白、音效；素材模式可加入固定角色與單一語音參考。</td>
             </tr>
             <tr>
-              <td><strong>Veo 3.1 - Lite（影格）</strong></td>
-              <td>支援 <strong>4、6 或 8 秒</strong>（素材模式固定 8 秒，無 <code>@語音</code>）</td>
+              <td><strong>Veo 3.1 Lite（若選單提供）</strong></td>
+              <td>官方列出影格模式 4／6／8 秒；素材模式 8 秒</td>
               <td><code>16:9</code> 橫式 / <code>9:16</code> 直式</td>
-              <td>適合無對白空景、首尾雙幀轉場與高質感景深運鏡。</td>
+              <td>素材模式不支援語音參考；適合無對白鏡頭與首尾幀轉場。</td>
             </tr>
           </tbody>
         </table>
@@ -746,7 +738,7 @@
       <div class="shot-frame" data-zoom="images/real_02_video_settings.png">
         <img src="images/real_02_video_settings.png" alt="Google Flow 2026年12月最新版影片模式設定面板實際截圖" />
       </div>
-      <div class="shot-caption">實際介面截圖（2026/12 最新版）｜點擊可放大｜<code>Video</code> → <code>Frames / Ingredients</code>、<code>16:9 / 9:16</code>、<code>Omni 1.2 Flash</code>、<code>360p / 720p</code>、<code>Length</code> 滑桿與 <code>x1–x4</code>（預設為 <code>x2</code>，務必改回 <code>x1</code>！）</div>
+      <div class="shot-caption">實際介面截圖｜可以切換 <code>Frames / Ingredients</code>、<code>16:9 / 9:16</code>、畫質、片長與 <code>x1–x4</code>；每次檢查張數與預估點數，預設值會因專案設定而異</div>
 
       <div class="tabs">
         <button class="tab-btn active" data-tab="tabA">策略 A｜人物講話或旁白（素材 Ingredients）</button>
@@ -754,19 +746,13 @@
       </div>
 
       <div class="tab-panel active" id="tabA">
-        <p><span class="pill blue">關鍵限制</span> 只有 <strong><code>Omni 1.2 Flash</code> ＋ <code>素材（Ingredients）</code></strong> 模式才能同時掛載 <strong><code>@角色</code> ＋ <code>@語音</code></strong>！</p>
-        <div class="shot-frame" data-zoom="images/ui_03_video_ingredients.png">
-          <img src="images/ui_03_video_ingredients.png" alt="影片素材模式與掛載角色語音介面圖解" />
-        </div>
-        <div class="shot-caption">點擊圖片可放大檢視｜依需要拉動片長（4 / 8 / 10 秒）、數量鎖定 x1，同時選入角色圖與綁定語音</div>
+        <p><span class="pill blue">有對白／旁白</span> 選 <strong><code>Video → Ingredients</code></strong>，用提示框的 <code>＋ → Characters</code> 加入角色，再用 <code>＋ → Voices</code> 加入固定音色。每一鏡只放該鏡的說話者與一段台詞；旁白鏡用旁白音色，畫面描述明確寫「畫外旁白」。舊專案有可用的角色或語音資產時，也可用提示框的 <code>@</code> 搜尋名稱。</p>
+        <div class="mini-box"><strong>《碧海島》鏡 09：</strong>Ingredients 加入 <code>阿嬤</code> 角色與 <code>阿嬤語音</code>；提示詞描述巷弄構圖、推菜車、機車向前行和台詞「人少一點，生活才安靜。」畫外旁白鏡則改用 <code>旁白語音</code>，不要把旁白誤寫成畫面人物開口。</div>
       </div>
 
       <div class="tab-panel" id="tabB">
-        <p><span class="pill amber">物理方向秘訣</span> 在 <code>Start</code> 放入步驟三審好的首幀圖。若有方向性動作（如《碧海島》鏡 03 垃圾掉進海裡），必須明確寫出「從沙灘<strong>向下</strong>滾入海浪，絕不從海上沖回沙灘」。</p>
-        <div class="shot-frame" data-zoom="images/ui_04_video_frames.png">
-          <img src="images/ui_04_video_frames.png" alt="影片影格模式 Start 與 End 介面圖解" />
-        </div>
-        <div class="shot-caption">點擊圖片可放大檢視｜影格模式不支援 @語音，務必加上 nobody speaks, no background music</div>
+        <p><span class="pill amber">要控制構圖／轉場</span> 選 <strong><code>Video → Frames</code></strong>，按 <code>Start</code> 加首幀；若要規定結尾構圖，再按 <code>End</code> 加尾幀。提示詞只描述兩幀之間的運鏡、動作和環境音。沒有台詞的鏡頭加上 <code>nobody speaks, no spoken dialogue</code>。若分鏡同時要求精準首尾構圖及固定角色音色，拆成兩個鏡頭處理。</p>
+        <div class="mini-box"><strong>《碧海島》鏡 03：</strong>Start 放已審核的垃圾桶首幀；若結尾也要精準控制，再用 End 選垃圾落入海浪後的尾幀。提示詞明確寫「從沙灘向下滾入海浪，絕不從海上沖回沙灘」，並指定無人說話。</div>
       </div>
     </section>
 
@@ -784,12 +770,9 @@
           </select>
         </label>
         <label class="field">
-          2. 影片秒數（需與 Flow 滑桿一致）
-          <select id="bDuration">
-            <option value="4">4 秒（推薦，台詞 ≤ 12 字，最省點數）</option>
-            <option value="8">8 秒（較長對白 ≤ 26 字 / Veo 預設）</option>
-            <option value="10">10 秒（長台詞 ≤ 34 字 / 慢速大景運鏡）</option>
-          </select>
+          2. 影片秒數建議（貼入前同步 Flow 設定）
+          <input type="number" id="bDuration" min="4" max="15" step="1" value="7" />
+          <span style="font-size:12px;color:var(--muted);">例：目前「碧海島-2D設計」設定膠囊顯示 7 秒；不同模型的可用秒數請看 Flow 面板。</span>
         </label>
         <label class="field">
           3. 畫面比例（Landscape / Portrait）
@@ -799,68 +782,101 @@
           </select>
         </label>
         <label class="field">
-          4. 角色台詞（若選策略 B 可留空）
+          4. 說話角色／固定音色（Ingredients）
+          <input type="text" id="bSpeaker" value="@阿嬤；@Voice: 阿嬤語音" />
+          <span style="font-size:12px;color:var(--muted);">旁白鏡請填「畫外旁白；@Voice: 旁白語音」；影格模式可留空。</span>
+        </label>
+        <label class="field">
+          5. 本鏡台詞（無對白鏡可留空）
           <input type="text" id="bLine" value="這片海，快撐不住了。" />
-          <span class="char-counter ok" id="lineCounter">目前 9 字（4 秒鏡頭建議 ≤ 12 字）</span>
+          <span class="char-counter ok" id="lineCounter">字數只是口白長度參考，請聽審實際生成結果</span>
         </label>
         <div class="field full-span">
-          <span style="font-size:13.5px; font-weight:700; display:block; margin-bottom:6px;">5. 全片視覺風格（可自由輸入，或點下方常用風格多選加入）</span>
-          <input type="text" id="bStyle" style="width:100%;" value="Tactile cardboard papercraft stop-motion miniature diorama, warm amber studio lighting, shallow depth of field" />
+          <span style="font-size:13.5px; font-weight:700; display:block; margin-bottom:6px;">6. 全片視覺風格（可自由輸入，或點下方常用風格多選加入）</span>
+          <input type="text" id="bStyle" style="width:100%;" value="2D flat illustration, clean editorial shapes, consistent character design, warm coastal colors" />
           <div class="chips-wrap" id="styleChips">
-            <button type="button" class="style-chip active" data-key="papercraft" data-en="Tactile cardboard papercraft stop-motion miniature diorama" data-zh="厚卡紙微縮紙雕">厚卡紙微縮紙雕（示範同款）</button>
+            <button type="button" class="style-chip" data-key="papercraft" data-en="Tactile cardboard papercraft stop-motion miniature diorama" data-zh="厚卡紙微縮紙雕">厚卡紙微縮紙雕</button>
             <button type="button" class="style-chip" data-key="ghibli" data-en="Ghibli-inspired warm hand-painted anime aesthetic" data-zh="吉卜力感暖色手繪">吉卜力感暖色手繪</button>
             <button type="button" class="style-chip" data-key="clay" data-en="handcrafted claymation stop-motion animation" data-zh="定格黏土動畫">定格黏土動畫</button>
             <button type="button" class="style-chip" data-key="lego" data-en="miniature LEGO brick diorama photography" data-zh="樂高積木微縮">樂高積木微縮</button>
             <button type="button" class="style-chip" data-key="watercolor" data-en="soft watercolor picture-book illustration style" data-zh="水彩繪本插畫風">水彩繪本插畫風</button>
             <button type="button" class="style-chip" data-key="flat2d" data-en="clean 2D flat vector editorial illustration" data-zh="2D 扁平向量插畫">2D 扁平向量插畫</button>
             <button type="button" class="style-chip" data-key="pixar" data-en="Pixar-style warm 3D stylized rendering" data-zh="皮克斯感 3D 動畫">皮克斯感 3D 動畫</button>
-            <button type="button" class="style-chip active" data-key="amber" data-en="warm amber studio lighting" data-zh="暖琥珀棚拍光">暖琥珀光影</button>
-            <button type="button" class="style-chip active" data-key="dof" data-en="shallow depth of field" data-zh="微距淺景深">微距淺景深</button>
+            <button type="button" class="style-chip" data-key="amber" data-en="warm amber studio lighting" data-zh="暖琥珀棚拍光">暖琥珀光影</button>
+            <button type="button" class="style-chip" data-key="dof" data-en="shallow depth of field" data-zh="微距淺景深">微距淺景深</button>
+            <button type="button" class="style-chip active" data-key="coastal2d" data-en="2D flat illustration, clean editorial shapes, consistent character design, warm coastal colors" data-zh="2D 扁平插畫、俐落編輯式造型、角色造型一致、溫暖海岸配色">碧海島 2D（示範同款）</button>
           </div>
         </div>
         <label class="field full-span">
-          6. 鏡頭畫面與動作描述（建議英文）
-          <input type="text" id="bAction" value="the marine volunteer paper puppet crouches beside a tidal reef holding a kraft clipboard, looking worriedly at the ocean" />
+          7. 鏡頭畫面與動作描述（建議英文）
+          <input type="text" id="bAction" value="2D illustrated marine volunteer crouches beside a tidal reef holding a small field notebook, looking worriedly at the ocean" />
         </label>
       </div>
       <div class="prompt-box" id="bOutput"></div>
       <button class="copy-btn" data-copy="bOutput">複製生成的 Google Flow Prompt</button>
     </section>
 
+    <!-- Flow Agent -->
+    <section class="card" id="flow-agent" style="border-left:8px solid var(--ochre);">
+      <div class="section-head">
+        <h2>工具 ③｜用 Google Flow Agent 協作，不必一開始就叫它生成</h2>
+      </div>
+      <p>在專案底部提示框啟用 <strong><code>Agent</code></strong>；想看完整對話就按展開圖示開啟代理人側欄。先請它讀懂現有專案、分鏡和角色資產，要求「先規劃與寫提示，不要生成」，確認內容後才逐鏡請它建立素材。你可以在對話中指出修正，讓它引用專案內已命名的角色、場景或圖片。</p>
+      <div class="mini-box" style="margin:12px 0;">
+        <strong>《碧海島》代理人起手式（只規劃，不生成）：</strong>
+        <div class="prompt-box" id="p-flow-agent">請先查看這個專案中的角色、場景與既有素材，依《碧海島》分鏡表整理每鏡：鏡號、用途、建議使用 Ingredients 或 Frames、需要引用的角色／語音／圖片、繁中台詞、英文畫面提示與建議秒數。每個鏡頭分開列出，不要把整支片塞進一個生成任務。這一輪只做規劃與提示詞，不要產生任何圖片或影片。</div>
+        <button class="copy-btn" data-copy="p-flow-agent">複製 Flow Agent 規劃指令</button>
+      </div>
+      <p><strong>確認分鏡後逐鏡請它執行：</strong>例如「請依第 09 鏡，引用 <code>@阿嬤</code> 與 <code>@Voice: 阿嬤語音</code>，用 Ingredients、16:9、x1 建立 7 秒影片；台詞為『人少一點，生活才安靜。』先告訴我模型和預估點數，等我確認後才生成。」生成一鏡、檢查一鏡；旁白鏡改引用固定的旁白音色。不要同時塞入多個說話者的語音參考。</p>
+      <div class="grid-2" style="margin:12px 0;">
+        <div class="mini-box">
+          <h4>先讓 Agent 做不扣點的規劃</h4>
+          <p>聊天詢問本身不扣 Flow 點數；請它拆分鏡頭、改善提示、提出風格版本或整理素材。請先確認生成模式和數量，再決定要不要產生媒體。</p>
+        </div>
+        <div class="mini-box">
+          <h4>保留生成前確認</h4>
+          <p>代理人設定中把「生成前需確認」設為 <strong>一律</strong>，並把預設影片張數設為 <strong>x1</strong>。不要選「永不」：該設定會讓 Agent 自動生成並扣點。Agent 生成的媒體會直接存進目前開啟的專案。</p>
+        </div>
+      </div>
+      <p>也可以在 Agent 設定的「記憶」寫入全片畫風、人物固定特徵、台詞語言和禁用事項；只有想生成素材時才批准。官方說明：<a href="https://support.google.com/flow/answer/17093911" target="_blank" rel="noopener">使用 Google Flow Agent</a>。</p>
+    </section>
+
+    <!-- Flow Scenebuilder -->
+    <section class="card" id="scenebuilder" style="border-left:8px solid var(--forest);">
+      <div class="section-head">
+        <h2>工具 ④｜Flow 的 Scene 與 Scenebuilder 怎麼用？</h2>
+      </div>
+      <p>Flow 裡的 <strong>Scene</strong> 有兩個常見意思：分鏡表中的「場景」是故事發生地點與畫面環境（例如碧海島巷弄、海堤）；專案左側的 <code>Scenes</code> 是可整理、重用的場景資產。<strong>Scenebuilder（場景組接器）</strong>則是把多個已生成影片片段排成一段故事的工具，並非另一種影片模型。</p>
+      <ol>
+        <li>在專案媒體格找到要用的影片，將游標移到影片上，開啟 <code>More</code>（三點）→ <code>Add to Scene</code>。</li>
+        <li>逐一把分鏡影片加入同一個 Scene；在 Scenebuilder 拖曳片段排序，並用片段兩側控制點修剪開頭與結尾。</li>
+        <li>播放預覽整段順序，確認鏡頭銜接與時長，再下載組好的 Scene。</li>
+      </ol>
+      <p>Flow SceneBuilder 適合做鏡頭排序、簡單裁頭尾、預覽及下載。若要加片頭／片尾卡、角色姓名字幕、轉場、統一配樂或調整旁白音量，下載後再用 <a href="https://vids.new/" target="_blank" rel="noopener">Google Vids</a> 做完整後製；不要假設組接器有完整多軌音訊或字幕時間軸。</p>
+      <p><a href="https://support.google.com/flow/answer/16935718" target="_blank" rel="noopener">Google Flow：編輯影片與建立場景</a></p>
+    </section>
+
     <!-- Step 5 -->
     <section class="card" id="step5">
       <div class="section-head">
-        <h2><span class="step-num">5</span> 下載高畫質影片與音畫驗收</h2>
+        <h2><span class="step-num">5</span> 檢查生成歷程並下載鏡頭素材</h2>
         <button class="done-btn" data-step="step5">標記此步驟完成</button>
       </div>
-      <p>進入生成好的影片編輯器，點右上角 <strong><code>Download media（下載媒體）</code> → 選擇 <code>720p Upscaled</code> 或 <code>1080p</code></strong>。下載後依鏡號命名（<code>01.mp4</code>～<code>14.mp4</code>），實播確認台詞沒被切斷、沒有異常路人或倒退機車。</p>
-      <div class="grid-2">
-        <div>
-          <div class="shot-frame" data-zoom="images/demo_03_trash.png">
-            <img src="images/demo_03_trash.png" alt="鏡 03 實際成品畫面" />
-          </div>
-          <div class="shot-caption">《碧海島》鏡 03 實景：紙垃圾從沙灘滾進海裡並激起波紋</div>
-        </div>
-        <div>
-          <div class="shot-frame" data-zoom="images/demo_09_grandma.png">
-            <img src="images/demo_09_grandma.png" alt="鏡 09 實際成品畫面" />
-          </div>
-          <div class="shot-caption">《碧海島》鏡 09 實景：阿嬤揮手趕廢氣，機車正向朝前駛過</div>
-        </div>
-      </div>
+      <p>點開生成完成的影片可播放並查看 <code>History</code>：歷程保留舊版本、參考素材與提示詞。確認畫面與音訊合格後，在影片右上 <code>More → Download media</code> 選當下可用的下載畫質。Flow 畫面顯示的 <code>360p</code>、<code>720p</code>、升頻或高畫質選項會依模型和方案變動。下載後按分鏡鏡號整理檔名（如 <code>02.mp4</code>、<code>09.mp4</code>），實播檢查台詞有沒有念完、聲音是否清楚、人物／動作有沒有穿幫。</p>
+      <p class="mini-box"><strong>碧海島 2D 畫面檢查：</strong>同一角色跨鏡沿用角色資產與衣著設定；海岸、老街和民宿保持同一套線條、配色和背景畫法。字卡和標題留到後製疊加，避免生成文字變形。</p>
     </section>
 
     <!-- Step 6 -->
     <section class="card" id="step6">
       <div class="section-head">
-        <h2><span class="step-num">6</span> 用 Google Vids（<code>vids.new</code>）剪輯組裝：字卡、快剪與統一配樂</h2>
+        <h2><span class="step-num">6</span> 用 Google Vids（<code>vids.new</code>）完成後製</h2>
         <button class="done-btn" data-step="step6">標記此步驟完成</button>
       </div>
-      <p>為了達成<strong>「100% 純 Google 生態系（Gemini → Google Flow → Google Vids）」</strong>，學生免裝任何第三方剪輯軟體！直接在電腦瀏覽器打開 <a href="https://vids.new/" target="_blank" rel="noopener"><strong><code>vids.new</code></strong></a>（個人 Gmail 與學校 Workspace 教育版皆可；若學校帳號被鎖，請改用個人 <code>@gmail.com</code>），依序完成：</p>
+      <p>先在 Flow 的 <strong>Scenebuilder</strong> 排序並修剪各鏡，下載整段 Scene 作為初剪；若需字幕、角色名牌、片頭片尾、音樂和更精細的剪輯，再開 <a href="https://vids.new/" target="_blank" rel="noopener"><strong><code>vids.new</code></strong></a> 匯入影片完成後製。Vids 功能與學校帳號權限可能不同，若無法使用，請改用課堂指定的剪輯工具。</p>
       <div class="grid-2" style="margin:12px 0;">
         <div class="mini-box">
           <h4>1. 匯入 Flow 片段與設定畫布</h4>
-          <p>將下載的 <code>01.mp4</code>～<code>14.mp4</code> 拖進 Google Vids 時間軸，並確認比例與 Flow 一致（<code>16:9</code> 或 <code>9:16</code>）。</p>
+          <p>匯入 Scene 成片或個別鏡頭，依分鏡順序排在時間軸並確認比例（<code>16:9</code> 或 <code>9:16</code>）。</p>
         </div>
         <div class="mini-box">
           <h4>2. 疊加片頭標題與角色繁中字卡</h4>
@@ -868,35 +884,11 @@
         </div>
         <div class="mini-box">
           <h4>3. 省點數快剪（鏡 11）</h4>
-          <p>複製前面 05/07/08/09/10 片段，在 Vids 中裁切成每段 <strong><code>1～1.5 秒</code></strong> 接在一起（若需 0.6 秒極細卡點，可改用 CapCut／Clipchamp）。</p>
+          <p>從已下載的片段取代表畫面剪成快剪，長度依旁白節奏調整；反覆檢視鏡頭接點與音訊，不要讓台詞被切斷。</p>
         </div>
         <div class="mini-box">
           <h4>4. 統一配樂與匯出 MP4</h4>
           <p>加入一條內建免版稅純音樂貫穿全片（有人講話時調低背景音量），最後接上立場投票卡與結尾邀請卡，匯出為 <strong>MP4</strong> 交作業！</p>
-        </div>
-      </div>
-      <div class="shot-frame" data-zoom="images/ui_05_download_assemble.png">
-        <img src="images/ui_05_download_assemble.png" alt="下載高畫質與剪輯軟體時間軸配置圖解" />
-      </div>
-      <div class="shot-caption">點擊圖片可放大檢視｜鏡 11 直接從 05/07/08/09/10 各剪 0.6–0.85 秒拼出快剪，省點數又連戲</div>
-      <div class="grid-3" style="margin-top:14px;">
-        <div>
-          <div class="shot-frame" data-zoom="images/demo_01_title.png">
-            <img src="images/demo_01_title.png" alt="片頭遊戲標題 Fade-in + Zoom-out 示範" />
-          </div>
-          <div class="shot-caption">鏡 01：遊戲標題 Fade-in + Zoom-out</div>
-        </div>
-        <div>
-          <div class="shot-frame" data-zoom="images/demo_04_xiaoyu.png">
-            <img src="images/demo_04_xiaoyu.png" alt="鏡 04 左上角繁中角色字卡示範" />
-          </div>
-          <div class="shot-caption">鏡 04：左上角繁中角色身分字卡</div>
-        </div>
-        <div>
-          <div class="shot-frame" data-zoom="images/demo_17_ending.png">
-            <img src="images/demo_17_ending.png" alt="鏡 17 片尾遊戲標題與邀請一起玩字卡" />
-          </div>
-          <div class="shot-caption">鏡 17：片尾遊戲標題＋邀請一起玩字卡</div>
         </div>
       </div>
     </section>
@@ -913,28 +905,29 @@
               <th>鏡號</th>
               <th>模式</th>
               <th>說話角色</th>
-              <th>台詞（≤ 12 字）</th>
+              <th>本鏡引用角色／音色</th>
+              <th>台詞／旁白（依片長調整）</th>
               <th>畫面與製作重點</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>01</strong></td><td>影格</td><td>—</td><td>（無對白）</td><td>綠島風紙雕全島空拍 ＋ <strong>疊加片頭標題（Fade-in + Zoom-out）</strong></td></tr>
-            <tr><td><strong>02</strong></td><td>素材</td><td>旁白</td><td>小島每年湧入百萬人。</td><td>渡輪進港與小紙人偶，掛載 <code>@旁白語音</code></td></tr>
-            <tr><td><strong>03</strong></td><td>影格</td><td>—</td><td>（無對白）</td><td>沙灘塞車與滿溢垃圾桶，寫明「垃圾往海裡滾落」</td></tr>
-            <tr><td><strong>04</strong></td><td>素材</td><td>小嶼</td><td>這片海，快撐不住了。</td><td>潮間帶蹲拍＋<strong>左上角字卡「小嶼｜生態志工」</strong></td></tr>
-            <tr><td><strong>05</strong></td><td>影格</td><td>—</td><td>（無對白）</td><td>木紋布告欄特寫：金色 60 元硬幣公告</td></tr>
-            <tr><td><strong>06</strong></td><td>素材</td><td>旁白</td><td>政府宣布，收六十元！</td><td>布告欄旁島民剪影議論</td></tr>
-            <tr><td><strong>07</strong></td><td>素材</td><td>阿海</td><td>再收費，客人還來嗎？</td><td>民宿櫃檯＋<strong>左上角字卡「阿海｜民宿業者」</strong></td></tr>
-            <tr><td><strong>08</strong></td><td>素材</td><td>遊客</td><td>才看個海，憑什麼收錢？</td><td>海灘立牌前＋<strong>左上角字卡「大學生遊客」</strong></td></tr>
-            <tr><td><strong>09</strong></td><td>素材</td><td>阿嬤</td><td>人少一點，生活才安靜。</td><td>老街推菜籃揮廢氣（機車同向向前）＋<strong>字卡「阿嬤｜在地居民」</strong></td></tr>
-            <tr><td><strong>10</strong></td><td>素材</td><td>小嶼</td><td>六十元，能救這片海嗎？</td><td>夕陽海岸直視鏡頭＋<strong>再次顯示「小嶼｜生態志工」字卡</strong></td></tr>
-            <tr><td><strong>11</strong></td><td>剪輯快剪</td><td>—</td><td>（無對白）</td><td><strong>免花點數！</strong>剪取 05/07/08/09/10 各 0.6–0.85 秒快剪</td></tr>
-            <tr><td><strong>12</strong></td><td>素材</td><td>旁白</td><td>沒有人想害這座島。</td><td>黃昏海堤與海龜滑過雙層紙浪</td></tr>
-            <tr><td><strong>13</strong></td><td>素材</td><td>旁白</td><td>但誰，該為這六十元買單？</td><td>全島模型拉遠亮燈入夜</td></tr>
-            <tr><td><strong>14</strong></td><td>影格</td><td>—</td><td>（無對白）</td><td>紙浪拍岸隨燈光柔緩暗去</td></tr>
-            <tr><td><strong>15</strong></td><td>字卡</td><td>—</td><td>（立場投票卡）</td><td>第 1 回合 4 選項：A/B/C/D 立場投票卡（5 秒）</td></tr>
-            <tr><td><strong>16</strong></td><td>字卡</td><td>—</td><td>（行動號召卡）</td><td>請帶著你的角色立場，準備投下第一票！（4 秒）</td></tr>
-            <tr><td><strong>17</strong></td><td>字卡</td><td>—</td><td>（最終結尾卡）</td><td><strong>遊戲標題《60元之後》誰來買單？ ＋「邀請你一起來玩！」</strong>（5 秒）</td></tr>
+            <tr><td><strong>01</strong></td><td>Frames</td><td>—</td><td>—</td><td>（無對白）</td><td>溫暖配色的 2D 碧海島全景 ＋ <strong>後製疊加片頭標題</strong></td></tr>
+            <tr><td><strong>02</strong></td><td>Ingredients</td><td>旁白</td><td>—</td><td>小島每年湧入百萬人。</td><td>渡輪進港與小紙人偶，掛載 <code>@Voice: 旁白語音</code></td></tr>
+            <tr><td><strong>03</strong></td><td>Frames</td><td>—</td><td>—</td><td>（無對白）</td><td>沙灘塞車與滿溢垃圾桶，寫明「垃圾往海裡滾落」</td></tr>
+            <tr><td><strong>04</strong></td><td>Ingredients</td><td>小嶼</td><td><code>@小嶼</code> + <code>@Voice: 小嶼語音</code></td><td>這片海，快撐不住了。</td><td>潮間帶蹲拍＋<strong>左上角字卡「小嶼｜生態志工」</strong></td></tr>
+            <tr><td><strong>05</strong></td><td>Frames</td><td>—</td><td>—</td><td>（無對白）</td><td>木紋布告欄特寫：金色 60 元硬幣公告</td></tr>
+            <tr><td><strong>06</strong></td><td>Ingredients</td><td>旁白</td><td><code>@Voice: 旁白語音</code></td><td>政府宣布，收六十元！</td><td>布告欄旁島民剪影議論</td></tr>
+            <tr><td><strong>07</strong></td><td>Ingredients</td><td>阿海</td><td><code>@阿海</code> + <code>@Voice: 阿海語音</code></td><td>再收費，客人還來嗎？</td><td>民宿櫃檯＋<strong>左上角字卡「阿海｜民宿業者」</strong></td></tr>
+            <tr><td><strong>08</strong></td><td>Ingredients</td><td>遊客</td><td><code>@遊客</code> + <code>@Voice: 遊客語音</code></td><td>才看個海，憑什麼收錢？</td><td>海灘立牌前＋<strong>左上角字卡「大學生遊客」</strong></td></tr>
+            <tr><td><strong>09</strong></td><td>Ingredients</td><td>阿嬤</td><td><code>@阿嬤</code> + <code>@Voice: 阿嬤語音</code></td><td>人少一點，生活才安靜。</td><td>老街推菜籃揮廢氣（機車同向向前）＋<strong>字卡「阿嬤｜在地居民」</strong></td></tr>
+            <tr><td><strong>10</strong></td><td>Ingredients</td><td>小嶼</td><td><code>@小嶼</code> + <code>@Voice: 小嶼語音</code></td><td>六十元，能救這片海嗎？</td><td>夕陽海岸直視鏡頭＋<strong>再次顯示「小嶼｜生態志工」字卡</strong></td></tr>
+            <tr><td><strong>11</strong></td><td>剪輯快剪</td><td>—</td><td>—</td><td>（無對白）</td><td>Flow SceneBuilder／剪輯器中重用 05/07/08/09/10 片段組快剪，不必為快剪另生影片</td></tr>
+            <tr><td><strong>12</strong></td><td>Ingredients</td><td>旁白</td><td><code>@Voice: 旁白語音</code></td><td>沒有人想害這座島。</td><td>黃昏海堤與海龜滑過雙層紙浪</td></tr>
+            <tr><td><strong>13</strong></td><td>Ingredients</td><td>旁白</td><td><code>@Voice: 旁白語音</code></td><td>但誰，該為這六十元買單？</td><td>全島模型拉遠亮燈入夜</td></tr>
+            <tr><td><strong>14</strong></td><td>Frames</td><td>—</td><td>—</td><td>（無對白）</td><td>紙浪拍岸隨燈光柔緩暗去</td></tr>
+            <tr><td><strong>15</strong></td><td>字卡</td><td>—</td><td>—</td><td>（立場投票卡）</td><td>第 1 回合 4 選項：A/B/C/D 立場投票卡（5 秒）</td></tr>
+            <tr><td><strong>16</strong></td><td>字卡</td><td>—</td><td>—</td><td>（行動號召卡）</td><td>請帶著你的角色立場，準備投下第一票！（4 秒）</td></tr>
+            <tr><td><strong>17</strong></td><td>字卡</td><td>—</td><td>—</td><td>（最終結尾卡）</td><td><strong>遊戲標題《60元之後》誰來買單？ ＋「邀請你一起來玩！」</strong>（5 秒）</td></tr>
           </tbody>
         </table>
       </div>
@@ -1093,15 +1086,15 @@ ${sbRoles.value.trim()}
 
 【分鏡設計規定（四大遊戲支柱＋預告片口語化法則）】
 1. 必須完整涵蓋四大遊戲支柱：故事背景與危機、登場人物與玩家身分、核心遊戲流程／抉擇機制、遊戲目標與行動號召。
-2. 台詞必須「像電影預告片在說話，不要像說明書」，嚴格遵守上方「單鏡預設片長」的字數上限。
+2. 台詞必須「像電影預告片在說話，不要像說明書」；上方片長只是初步規劃，請按實際 Flow 可選片長調整，並保留聽審與修剪空間。
 3. 採用「四幕結構」：
    - 鏡 01～04（第一幕）：引入世界觀（鏡 01 須預留空間疊加片頭標題）、點出問題危機、第一位角色出場嘆氣。
    - 鏡 05～06（第二幕）：拋出核心爭議政策或規則。
    - 鏡 07～10（第三幕）：讓 3～4 位不同立場的角色輪流開口表態（並註明左上角繁中角色字卡文字）。
    - 鏡 11～17（第四幕）：鏡 11 設計為「快剪片段（重用前面鏡頭、免重生成）」→ 鏡 12～14 溫柔收斂提問 → 鏡 15 立場投票選項卡（A/B/C/D）→ 鏡 16 行動號召卡 → 鏡 17 遊戲標題＋「邀請你一起來玩！」結尾卡。
 4. 請嚴格區分 Google Flow 模式：
-   - 有人物講話或旁白的鏡頭標註為「素材模式（Omni 1.2 Flash，掛載 @角色 + @語音）」。
-   - 無對白空景或精準動作鏡頭標註為「影格模式（Start 首幀，nobody speaks）」。
+   - 有人物講話或旁白的鏡頭標註為「素材模式（選可用模型，加入 @角色 與 @Voice）」；旁白鏡可只引用語音，不要虛構角色。
+   - 無對白空景或需要控制首尾畫面的鏡頭標註為「影格模式（Start 首幀，可選 End 尾幀；無對白時註明 nobody speaks）」。
 5. 每鏡都要輸出以下欄位：鏡號、秒數、Flow 模式、說話角色、繁中台詞、左上角角色字卡文字、英文視覺畫面與動作 Prompt（含 no background music, no subtitles）；角色出鏡時用角色名稱引用上方設定卡，保持造型一致。`;
   }
   [sbTitle, sbRatio, sbSec, sbStyleText, sbIssue, sbRoles, sbAppearance].forEach(el => {
@@ -1114,6 +1107,7 @@ ${sbRoles.value.trim()}
   const bAspect = document.getElementById("bAspect");
   const bStyle = document.getElementById("bStyle");
   const bAction = document.getElementById("bAction");
+  const bSpeaker = document.getElementById("bSpeaker");
   const bLine = document.getElementById("bLine");
   const bOut = document.getElementById("bOutput");
   const lineCounter = document.getElementById("lineCounter");
@@ -1143,29 +1137,23 @@ ${sbRoles.value.trim()}
     const line = bLine.value.trim();
     const len = line.replace(/\s+/g, "").length;
     const dur = parseInt(bDuration.value, 10);
-    const maxChars = dur === 4 ? 12 : (dur === 8 ? 26 : 34);
-    const speakWindow = dur === 4
-      ? "starting at 0.2 seconds and finishing completely before 3.2 seconds"
-      : (dur === 8
-        ? "starting at 0.3 seconds and finishing completely before 7.0 seconds"
-        : "starting at 0.3 seconds and finishing completely before 8.8 seconds");
+    const maxChars = Math.max(8, Math.floor(dur * 3));
+    const speakEnd = Math.max(2, dur - 0.8).toFixed(1);
     const ratioDesc = bAspect.value === "landscape"
       ? "widescreen 16:9 landscape framing"
       : "vertical 9:16 portrait framing";
 
     if (bMode.value === "ingredients") {
-      lineCounter.textContent = len <= maxChars
-        ? `目前 ${len} 字（適合 ${dur} 秒鏡頭，建議 ≤ ${maxChars} 字）`
-        : `目前 ${len} 字（超過 ${maxChars} 字，${dur} 秒鏡頭可能會念不完！）`;
+      lineCounter.textContent = `本鏡 ${len} 字；${dur} 秒只是參考，請確認台詞能自然說完（約 ${maxChars} 字以內較好）`;
       lineCounter.className = "char-counter " + (len <= maxChars ? "ok" : "warn");
-      bOut.textContent = `${bStyle.value.trim()}, ${ratioDesc} (${dur}-second clip, based on attached character). ${bAction.value.trim()}. Speaks clearly in authentic Taipei Taiwan Mandarin accent (non-retroflex, no Beijing erhua) ${speakWindow}: "${line}" Close clear vocal audio, soft ambient sound, absolutely no background music, strictly without any burned-in subtitles or on-screen text, no new people appear, no cuts.`;
+      bOut.textContent = `${bStyle.value.trim()}, ${ratioDesc} (${dur}-second clip). Use the attached visual character reference and voice reference: ${bSpeaker.value.trim()}. ${bAction.value.trim()}. Speak this exact Taiwan Mandarin line naturally and clearly: "${line}". Finish the line before ${speakEnd} seconds, then close the mouth and hold the final expression. Soft ambient sound only, no background music, no subtitles, no on-screen text, no new people, no cuts.`;
     } else {
-      lineCounter.textContent = `影格模式（${dur} 秒）為無對白鏡頭，會自動加上 nobody speaks`;
+      lineCounter.textContent = `Frames 模式（${dur} 秒）：不掛語音；已加上無對白提示`;
       lineCounter.className = "char-counter ok";
-      bOut.textContent = `${bStyle.value.trim()}, ${ratioDesc} (${dur}-second clip, based on the start frame). ${bAction.value.trim()}. Subtle handcrafted motion. Nobody speaks, no spoken dialogue, soft ambient foley only, strictly no background music, no captions, no on-screen text.`;
+      bOut.textContent = `${bStyle.value.trim()}, ${ratioDesc} (${dur}-second clip, transition from the selected start frame to the end frame when provided). ${bAction.value.trim()}. Subtle natural motion and ambient foley only. Nobody speaks, no spoken dialogue, no background music, no captions, no on-screen text.`;
     }
   }
-  [bMode, bDuration, bAspect, bStyle, bAction, bLine].forEach(el => {
+  [bMode, bDuration, bAspect, bStyle, bAction, bSpeaker, bLine].forEach(el => {
     el.addEventListener("input", refreshBuilder);
   });
 
@@ -1235,3 +1223,4 @@ ${sbRoles.value.trim()}
 </script>
 </body>
 </html>
+
