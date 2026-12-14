@@ -438,9 +438,9 @@
       <li><a href="#step1">步驟 1｜劇本與風格設定 <span class="nav-tag">規劃</span></a></li>
       <li><a href="#sb-builder">工具 ①｜Gemini 分鏡表產生器 <span class="nav-tag">企劃</span></a></li>
       <li><a href="#step2">步驟 2｜建立角色與固定音色 <span class="nav-tag">角色</span></a></li>
-      <li><a href="#step3">步驟 3｜依分鏡準備首幀 <span class="nav-tag">圖片</span></a></li>
-      <li><a href="#step4">步驟 4｜影片雙策略與秒數 <span class="nav-tag">扣點</span></a></li>
-      <li><a href="#builder">工具 ②｜Flow 影片 Prompt 產生器 <span class="nav-tag">產詞</span></a></li>
+      <li><a href="#step3">步驟 3｜準備靜態畫面素材 <span class="nav-tag">選用</span></a></li>
+      <li><a href="#step4">步驟 4｜決定靜態或影片輸出 <span class="nav-tag">製作</span></a></li>
+      <li><a href="#builder">工具 ②｜單鏡 Prompt 整理器（選用） <span class="nav-tag">輔助</span></a></li>
       <li><a href="#flow-agent">工具 ③｜Flow Agent 代理人 <span class="nav-tag">協作</span></a></li>
       <li><a href="#scenebuilder">工具 ④｜Flow 場景組接器 <span class="nav-tag">組接</span></a></li>
       <li><a href="#step5">步驟 5｜下載與品質檢查 <span class="nav-tag">驗收</span></a></li>
@@ -617,7 +617,7 @@
       <div class="section-head">
         <h2>工具 ①｜分鏡表企劃產生器（複製後貼給 Gemini 生成分鏡表）</h2>
       </div>
-      <p style="margin-top:0; color:var(--muted);">還沒有分鏡表嗎？填入遊戲設定，複製下方指令貼給 <strong>Gemini</strong>，一次產出分鏡表與每位角色可貼進 Google Flow「Create Character」的角色設定卡提示語。</p>
+      <p style="margin-top:0; color:var(--muted);">還沒有分鏡表嗎？填入遊戲設定，複製下方指令貼給 <strong>Gemini</strong>，一次產出分鏡表、每鏡預計成品與畫面 Prompt，以及角色設定卡。<strong>全片風格在此決定一次</strong>，Gemini 會把它沿用到每鏡 Prompt；後面的工具②不再另選風格。</p>
       <div class="builder-grid">
         <label class="field">
           遊戲名稱與副標
@@ -694,21 +694,30 @@
     <!-- Step 3 -->
     <section class="card" id="step3">
       <div class="section-head">
-        <h2><span class="step-num">3</span> 依分鏡逐鏡準備首幀與尾幀</h2>
+        <h2><span class="step-num">3</span> 依分鏡準備靜態畫面素材</h2>
         <button class="done-btn" data-step="step3">標記此步驟完成</button>
       </div>
-      <p>把分鏡表每一列當作一個鏡頭工作單，先確認鏡號、畫面、說話者、台詞與秒數。選底部模式 <strong><code>Image</code></strong>，在提示框用 <code>＋</code> 加入角色或參考圖，描述景別、構圖、位置、光線與動作起始姿勢，再設定比例與生成數量 <code>x1</code>。逐鏡檢查角色外觀、構圖和畫面文字；有首尾轉場需求時，再另做尾幀圖。建議用鏡號命名／整理，例如 <code>09_start</code>、<code>09_end</code>，方便回填到影片的 <code>Start</code>、<code>End</code>。</p>
-      <p class="mini-box">圖片生成與影片生成是不同配額；目前官方說明指出圖片生成不使用 Flow 月度點數，但仍可能有每日生成上限。以你帳號當下畫面為準，先完成每鏡審圖再進入影片生成。</p>
-      <div class="mini-box"><strong>逐鏡工作順序：</strong>在分鏡表選一列 → 做並檢查該鏡首幀 → 若要首尾轉場再做尾幀 → 選影片模式生成同一鏡 → 看歷程、聽音訊並驗收 → 整理好才進下一鏡。不要在一個 prompt 裡要求 Flow 同時完成十幾個鏡頭。</div>
+      <p>先完成工具①的分鏡表，再看每列的「預計成品」決定要不要生靜態圖。<strong>不必每一鏡都先做一張圖</strong>：靜態概念圖只在需要確認角色造型、場景美術或提供影片參考時製作；若該鏡要做影片，直接到步驟四選影片模式也可以。</p>
+      <div class="grid-3" style="margin:12px 0;">
+        <div class="mini-box"><h4>角色／場景參考圖</h4><p>用 <code>Image</code> 產生定妝或背景素材，審核後存進專案；之後可在 Ingredients 加為參考。這是可重用素材，不等於每鏡必做的首幀。</p></div>
+        <div class="mini-box"><h4>影片的首幀／尾幀</h4><p>只有選步驟四的 <code>Frames</code> 影片路徑時，才需要在影片設定中指定 <code>Start</code>；要控制結尾才加 <code>End</code>。可重用已生成的靜態圖，也可直接選專案現有圖片。</p></div>
+        <div class="mini-box"><h4>最後成品是靜態畫面</h4><p>標題卡、投票卡或單張插圖可保留為圖片，放進 Google Vids 或其他剪輯工具組片；不需要為了讓它動起來而再生成影片。</p></div>
+      </div>
+      <p class="mini-box">圖片若會用於影片，先用分鏡鏡號整理，例如 <code>09_阿嬤參考圖</code>、<code>03_start</code>、<code>03_end</code>。圖片配額與費用依帳號當下 Flow 顯示與官方說明為準。</p>
     </section>
 
     <!-- Step 4 -->
     <section class="card" id="step4">
       <div class="section-head">
-        <h2><span class="step-num">4</span> 影片生成雙策略、秒數規格與比例選擇</h2>
+        <h2><span class="step-num">4</span> 依分鏡決定靜態或影片輸出</h2>
         <button class="done-btn" data-step="step4">標記此步驟完成</button>
       </div>
-      <p>在提示框底部點設定膠囊（目前會顯示像 <code>Video · 720p · 7s · x1</code>），開啟生成設定。依序核對影片類型、比例、模型、畫質、片長與張數；片長滑桿和模型選項會因帳號／版本而不同。提交前以畫面上的預估點數為準。</p>
+      <p>回到分鏡表，先按每鏡要交出的成品選路徑。靜態圖不必進影片生成；影片才需要選 <code>Ingredients</code> 或 <code>Frames</code>。在提示框底部點設定膠囊（例如 <code>Video · 720p · 7s · x1</code>），核對模式、比例、模型、畫質、片長、張數與點數，再送出。</p>
+      <div class="grid-3" style="margin:12px 0 18px;">
+        <div class="mini-box"><h4>① 只要靜態圖</h4><p>在 <code>Image</code> 產生插圖或卡片，審核後交給剪輯軟體排入成片。到這裡即可，不要再做影片。</p></div>
+        <div class="mini-box"><h4>② 人物說話／旁白影片</h4><p>選 <code>Video → Ingredients</code>，加入本鏡角色與單一 Voice。需要時再附角色圖或場景圖；這條路徑不要求 Start／End 首尾幀。</p></div>
+        <div class="mini-box"><h4>③ 要控制影片首尾畫面</h4><p>選 <code>Video → Frames</code>，加入 <code>Start</code> 首幀，只有需要指定結尾構圖時才加 <code>End</code>。此教學把它用於無對白鏡頭；需要固定音色時改走 Ingredients。</p></div>
+      </div>
       <div class="table-wrap" style="margin-bottom:16px;">
         <table>
           <thead>
@@ -755,66 +764,45 @@
         <p><span class="pill amber">要控制構圖／轉場</span> 選 <strong><code>Video → Frames</code></strong>，按 <code>Start</code> 加首幀；若要規定結尾構圖，再按 <code>End</code> 加尾幀。提示詞只描述兩幀之間的運鏡、動作和環境音。沒有台詞的鏡頭加上 <code>nobody speaks, no spoken dialogue</code>。若分鏡同時要求精準首尾構圖及固定角色音色，拆成兩個鏡頭處理。</p>
         <div class="mini-box"><strong>《碧海島》鏡 03：</strong>Start 放已審核的垃圾桶首幀；若結尾也要精準控制，再用 End 選垃圾落入海浪後的尾幀。提示詞明確寫「從沙灘向下滾入海浪，絕不從海上沖回沙灘」，並指定無人說話。</div>
       </div>
+      <p class="mini-box"><strong>接下來：</strong>工具①產出的單鏡畫面 Prompt 可直接貼到 Flow；工具②只是選用的文字整理器，並非生成前必做步驟。真正送出圖片或影片生成，是在 Flow 介面完成。</p>
     </section>
 
-    <!-- Tool 2: Interactive Google Flow Video Prompt Builder -->
+    <!-- Tool 2: Optional Single-shot Prompt Helper -->
     <section class="card" id="builder" style="border-left: 8px solid var(--indigo);">
       <div class="section-head">
-        <h2>工具 ②｜Google Flow 影片 Prompt 產生器（直接貼到 Flow 生成影片）</h2>
+        <h2>工具 ②｜單鏡 Prompt 整理器（選用）</h2>
       </div>
+      <p>這是<strong>影片鏡頭用的文字整理器</strong>，只整理文字，不會生圖或生影片。工具①已替每鏡產出完整英文畫面提示時，直接把那段貼到 Flow 即可，工具②可以跳過。若要把該鏡的畫面提示、台詞與音色要求合併成一段才使用：填完後按「複製」，再貼到 Flow 底部提示框；模式、比例、片長與張數仍要在 Flow 設定面板中另外選好。</p>
       <div class="builder-grid">
         <label class="field">
-          1. 選擇鏡頭模式
+          1. 本鏡輸出方式（照分鏡表選）
           <select id="bMode">
             <option value="ingredients">策略 A｜人物講話／旁白（素材 Ingredients）</option>
             <option value="frames">策略 B｜無對白空景／動作（影格 Frames）</option>
           </select>
         </label>
         <label class="field">
-          2. 影片秒數建議（貼入前同步 Flow 設定）
+          2. 本鏡片長（填分鏡表的秒數，並同步 Flow 設定）
           <input type="number" id="bDuration" min="4" max="15" step="1" value="7" />
-          <span style="font-size:12px;color:var(--muted);">例：目前「碧海島-2D設計」設定膠囊顯示 7 秒；不同模型的可用秒數請看 Flow 面板。</span>
+          <span style="font-size:12px;color:var(--muted);">填這一鏡分鏡表上的秒數，再到 Flow 設定面板選相同片長；模型可用秒數依帳號顯示為準。</span>
         </label>
         <label class="field">
-          3. 畫面比例（Landscape / Portrait）
-          <select id="bAspect">
-            <option value="landscape">16:9 橫式（Landscape｜簡報／YouTube）</option>
-            <option value="portrait">9:16 直式（Portrait｜手機 Reels／Shorts）</option>
-          </select>
+          3. 說話角色／固定音色（Ingredients；Frames 留空）
+          <input type="text" id="bSpeaker" value="@角色名稱；@Voice: 音色名稱" />
+          <span style="font-size:12px;color:var(--muted);">旁白鏡填「畫外旁白；@Voice: 旁白音色名稱」；沒有對白或使用 Frames 時留空。</span>
         </label>
         <label class="field">
-          4. 說話角色／固定音色（Ingredients）
-          <input type="text" id="bSpeaker" value="@阿嬤；@Voice: 阿嬤語音" />
-          <span style="font-size:12px;color:var(--muted);">旁白鏡請填「畫外旁白；@Voice: 旁白語音」；影格模式可留空。</span>
-        </label>
-        <label class="field">
-          5. 本鏡台詞（無對白鏡可留空）
-          <input type="text" id="bLine" value="這片海，快撐不住了。" />
+          4. 本鏡台詞（無對白鏡可留空）
+          <input type="text" id="bLine" value="" placeholder="貼入分鏡表這一鏡的台詞" />
           <span class="char-counter ok" id="lineCounter">字數只是口白長度參考，請聽審實際生成結果</span>
         </label>
-        <div class="field full-span">
-          <span style="font-size:13.5px; font-weight:700; display:block; margin-bottom:6px;">6. 全片視覺風格（可自由輸入，或點下方常用風格多選加入）</span>
-          <input type="text" id="bStyle" style="width:100%;" value="2D flat illustration, clean editorial shapes, consistent character design, warm coastal colors" />
-          <div class="chips-wrap" id="styleChips">
-            <button type="button" class="style-chip" data-key="papercraft" data-en="Tactile cardboard papercraft stop-motion miniature diorama" data-zh="厚卡紙微縮紙雕">厚卡紙微縮紙雕</button>
-            <button type="button" class="style-chip" data-key="ghibli" data-en="Ghibli-inspired warm hand-painted anime aesthetic" data-zh="吉卜力感暖色手繪">吉卜力感暖色手繪</button>
-            <button type="button" class="style-chip" data-key="clay" data-en="handcrafted claymation stop-motion animation" data-zh="定格黏土動畫">定格黏土動畫</button>
-            <button type="button" class="style-chip" data-key="lego" data-en="miniature LEGO brick diorama photography" data-zh="樂高積木微縮">樂高積木微縮</button>
-            <button type="button" class="style-chip" data-key="watercolor" data-en="soft watercolor picture-book illustration style" data-zh="水彩繪本插畫風">水彩繪本插畫風</button>
-            <button type="button" class="style-chip" data-key="flat2d" data-en="clean 2D flat vector editorial illustration" data-zh="2D 扁平向量插畫">2D 扁平向量插畫</button>
-            <button type="button" class="style-chip" data-key="pixar" data-en="Pixar-style warm 3D stylized rendering" data-zh="皮克斯感 3D 動畫">皮克斯感 3D 動畫</button>
-            <button type="button" class="style-chip" data-key="amber" data-en="warm amber studio lighting" data-zh="暖琥珀棚拍光">暖琥珀光影</button>
-            <button type="button" class="style-chip" data-key="dof" data-en="shallow depth of field" data-zh="微距淺景深">微距淺景深</button>
-            <button type="button" class="style-chip active" data-key="coastal2d" data-en="2D flat illustration, clean editorial shapes, consistent character design, warm coastal colors" data-zh="2D 扁平插畫、俐落編輯式造型、角色造型一致、溫暖海岸配色">碧海島 2D（示範同款）</button>
-          </div>
-        </div>
         <label class="field full-span">
-          7. 鏡頭畫面與動作描述（建議英文）
-          <input type="text" id="bAction" value="2D illustrated marine volunteer crouches beside a tidal reef holding a small field notebook, looking worriedly at the ocean" />
+          5. 本鏡畫面與動作提示（貼工具①這一列的英文 Prompt）
+          <textarea id="bAction" style="width:100%;min-height:100px;" placeholder="貼入分鏡表這一鏡的英文畫面與動作 Prompt；其中已包含工具①設定的全片風格"></textarea>
         </label>
       </div>
       <div class="prompt-box" id="bOutput"></div>
-      <button class="copy-btn" data-copy="bOutput">複製生成的 Google Flow Prompt</button>
+      <button class="copy-btn" data-copy="bOutput">複製整理好的單鏡 Prompt</button>
     </section>
 
     <!-- Flow Agent -->
@@ -822,10 +810,10 @@
       <div class="section-head">
         <h2>工具 ③｜用 Google Flow Agent 協作，不必一開始就叫它生成</h2>
       </div>
-      <p>在專案底部提示框啟用 <strong><code>Agent</code></strong>；想看完整對話就按展開圖示開啟代理人側欄。先請它讀懂現有專案、分鏡和角色資產，要求「先規劃與寫提示，不要生成」，確認內容後才逐鏡請它建立素材。你可以在對話中指出修正，讓它引用專案內已命名的角色、場景或圖片。</p>
+      <p>在專案底部提示框啟用 <strong><code>Agent</code></strong>；想看完整對話就按展開圖示開啟代理人側欄。先請它讀懂現有專案、分鏡和角色資產，要求「先規劃與寫提示，不要生成」，確認內容後再決定哪些鏡頭需要生圖或影片。你可以在對話中指出修正，讓它引用專案內已命名的角色、場景或圖片。</p>
       <div class="mini-box" style="margin:12px 0;">
         <strong>《碧海島》代理人起手式（只規劃，不生成）：</strong>
-        <div class="prompt-box" id="p-flow-agent">請先查看這個專案中的角色、場景與既有素材，依《碧海島》分鏡表整理每鏡：鏡號、用途、建議使用 Ingredients 或 Frames、需要引用的角色／語音／圖片、繁中台詞、英文畫面提示與建議秒數。每個鏡頭分開列出，不要把整支片塞進一個生成任務。這一輪只做規劃與提示詞，不要產生任何圖片或影片。</div>
+        <div class="prompt-box" id="p-flow-agent">請先查看這個專案中的角色、場景與既有素材，依《碧海島》分鏡表逐鏡整理：鏡號、預計成品（靜態圖片／Ingredients 影片／Frames 影片／後製字卡）、需要引用的角色／語音／圖片、繁中台詞、英文畫面提示；只有影片鏡才列建議秒數與 Flow 模式。不要預設每鏡都要生圖或影片，也不要要求每支影片都先做首尾幀。這一輪只做規劃與提示詞，不要產生任何圖片或影片。</div>
         <button class="copy-btn" data-copy="p-flow-agent">複製 Flow Agent 規劃指令</button>
       </div>
       <p><strong>確認分鏡後逐鏡請它執行：</strong>例如「請依第 09 鏡，引用 <code>@阿嬤</code> 與 <code>@Voice: 阿嬤語音</code>，用 Ingredients、16:9、x1 建立 7 秒影片；台詞為『人少一點，生活才安靜。』先告訴我模型和預估點數，等我確認後才生成。」生成一鏡、檢查一鏡；旁白鏡改引用固定的旁白音色。不要同時塞入多個說話者的語音參考。</p>
@@ -904,7 +892,7 @@
           <thead>
             <tr>
               <th>鏡號</th>
-              <th>模式</th>
+              <th>成品／Flow 模式</th>
               <th>說話角色</th>
               <th>本鏡引用角色／音色</th>
               <th>台詞／旁白（依片長調整）</th>
@@ -1093,10 +1081,9 @@ ${sbRoles.value.trim()}
    - 鏡 05～06（第二幕）：拋出核心爭議政策或規則。
    - 鏡 07～10（第三幕）：讓 3～4 位不同立場的角色輪流開口表態（並註明左上角繁中角色字卡文字）。
    - 鏡 11～17（第四幕）：鏡 11 設計為「快剪片段（重用前面鏡頭、免重生成）」→ 鏡 12～14 溫柔收斂提問 → 鏡 15 立場投票選項卡（A/B/C/D）→ 鏡 16 行動號召卡 → 鏡 17 遊戲標題＋「邀請你一起來玩！」結尾卡。
-4. 請嚴格區分 Google Flow 模式：
-   - 有人物講話或旁白的鏡頭標註為「素材模式（選可用模型，加入 @角色 與 @Voice）」；旁白鏡可只引用語音，不要虛構角色。
-   - 無對白空景或需要控制首尾畫面的鏡頭標註為「影格模式（Start 首幀，可選 End 尾幀；無對白時註明 nobody speaks）」。
-5. 每鏡都要輸出以下欄位：鏡號、秒數、Flow 模式、說話角色、繁中台詞、左上角角色字卡文字、英文視覺畫面與動作 Prompt（含 no background music, no subtitles）；角色出鏡時用角色名稱引用上方設定卡，保持造型一致。`;
+4. 每鏡先標示「預計成品」：靜態圖片／影片／後製字卡。靜態圖片不需要再變成影片；影片才選 Flow Video 模式。
+5. 請嚴格區分影片模式：有角色對白或旁白標註「Ingredients（引用 @角色 與 @Voice；旁白可只引用 Voice）」；需要精確首尾構圖的無對白影片標註「Frames（需要 Start 首幀；End 尾幀選用）」。不要要求每支影片都先生成首尾幀。
+6. 每鏡輸出欄位：鏡號、預計成品、秒數（影片才填）、Flow 模式（影片才填）、說話角色、繁中台詞、左上角角色字卡文字、英文畫面與動作 Prompt（含全片統一風格、no background music、no subtitles）；角色出鏡時沿用上方角色卡。`;
   }
   [sbTitle, sbRatio, sbSec, sbStyleText, sbIssue, sbRoles, sbAppearance].forEach(el => {
     el.addEventListener("input", refreshStoryboardBuilder);
@@ -1105,15 +1092,13 @@ ${sbRoles.value.trim()}
   // Tool 2: Google Flow Video Prompt Builder
   const bMode = document.getElementById("bMode");
   const bDuration = document.getElementById("bDuration");
-  const bAspect = document.getElementById("bAspect");
-  const bStyle = document.getElementById("bStyle");
   const bAction = document.getElementById("bAction");
   const bSpeaker = document.getElementById("bSpeaker");
   const bLine = document.getElementById("bLine");
   const bOut = document.getElementById("bOutput");
   const lineCounter = document.getElementById("lineCounter");
 
-  // Multi-select style chips (synced across Tool 1 & Tool 2)
+  // Shared visual style is chosen once in Tool 1; Tool 2 reuses the shot prompt.
   document.querySelectorAll(".style-chip").forEach(chip => {
     chip.addEventListener("click", () => {
       const key = chip.dataset.key;
@@ -1121,13 +1106,10 @@ ${sbRoles.value.trim()}
       document.querySelectorAll(`.style-chip[data-key="${key}"]`).forEach(c => {
         c.classList.toggle("active", willActivate);
       });
-      const activeEn = [];
       const activeZh = [];
-      document.querySelectorAll("#styleChips .style-chip.active").forEach(c => {
-        activeEn.push(c.dataset.en);
+      document.querySelectorAll("#sbStyleChips .style-chip.active").forEach(c => {
         activeZh.push(c.dataset.zh);
       });
-      bStyle.value = activeEn.join(", ");
       sbStyleText.value = activeZh.join("、");
       refreshStoryboardBuilder();
       refreshBuilder();
@@ -1139,24 +1121,25 @@ ${sbRoles.value.trim()}
     const len = line.replace(/\s+/g, "").length;
     const dur = parseInt(bDuration.value, 10);
     const maxChars = Math.max(8, Math.floor(dur * 3));
-    const speakEnd = Math.max(2, dur - 0.8).toFixed(1);
-    const ratioDesc = bAspect.value === "landscape"
+    const ratioDesc = sbRatio.value.startsWith("16:9")
       ? "widescreen 16:9 landscape framing"
       : "vertical 9:16 portrait framing";
 
     if (bMode.value === "ingredients") {
       lineCounter.textContent = `本鏡 ${len} 字；${dur} 秒只是參考，請確認台詞能自然說完（約 ${maxChars} 字以內較好）`;
       lineCounter.className = "char-counter " + (len <= maxChars ? "ok" : "warn");
-      bOut.textContent = `${bStyle.value.trim()}, ${ratioDesc} (${dur}-second clip). Use the attached visual character reference and voice reference: ${bSpeaker.value.trim()}. ${bAction.value.trim()}. Speak this exact Taiwan Mandarin line naturally and clearly: "${line}". Finish the line before ${speakEnd} seconds, then close the mouth and hold the final expression. Soft ambient sound only, no background music, no subtitles, no on-screen text, no new people, no cuts.`;
+      bOut.textContent = `${ratioDesc}, ${dur}-second clip. Keep the visual style and character design from the approved storyboard prompt. Use the attached character and voice references: ${bSpeaker.value.trim()}. ${bAction.value.trim() || "[Paste this shot's English visual/action prompt from Tool 1]"}. Speak this exact Taiwan Mandarin line naturally and clearly: "${line || "[Paste this shot's dialogue or narration]"}". Finish the line naturally within the selected clip duration. Soft ambient sound only, no background music, no subtitles, no on-screen text, no new people, no cuts.`;
     } else {
       lineCounter.textContent = `Frames 模式（${dur} 秒）：不掛語音；已加上無對白提示`;
       lineCounter.className = "char-counter ok";
-      bOut.textContent = `${bStyle.value.trim()}, ${ratioDesc} (${dur}-second clip, transition from the selected start frame to the end frame when provided). ${bAction.value.trim()}. Subtle natural motion and ambient foley only. Nobody speaks, no spoken dialogue, no background music, no captions, no on-screen text.`;
+      bOut.textContent = `${ratioDesc}, ${dur}-second clip. Keep the visual style from the approved storyboard prompt. Animate the selected Start frame; transition to End only if an End frame is attached. ${bAction.value.trim() || "[Paste this shot's English visual/action prompt from Tool 1]"}. Subtle natural motion and ambient foley only. Nobody speaks, no spoken dialogue, no background music, no captions, no on-screen text.`;
     }
   }
-  [bMode, bDuration, bAspect, bStyle, bAction, bSpeaker, bLine].forEach(el => {
+  [bMode, bDuration, bAction, bSpeaker, bLine, sbRatio].forEach(el => {
     el.addEventListener("input", refreshBuilder);
   });
+  sbRatio.addEventListener("change", refreshBuilder);
+  sbStyleText.addEventListener("input", refreshBuilder);
 
   updateProgress();
   refreshStoryboardBuilder();
